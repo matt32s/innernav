@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import VideoPlayer from "@/components/VideoPlayer";
 import CommunityInvite from "@/components/CommunityInvite";
 import { podcastEpisodes } from "@/lib/content/publications";
 import { pageMetadata } from "@/lib/metadata";
@@ -65,13 +65,23 @@ export default function Podcast() {
             </a>
           </div>
           <div>
-            <VideoPlayer
-              videoId="7VMG5pfd9Rc"
-              title="Doing Shadow Work While Making This Series"
-              poster="/episodes/the-remembrance.png"
-              start={308}
-              label="Watch this reflection"
-            />
+            <a
+              className="video-frame video-poster"
+              href="https://www.youtube.com/watch?v=7VMG5pfd9Rc&t=308s"
+              aria-label="Watch Doing Shadow Work While Making This Series on YouTube, from 5:08"
+            >
+              <Image
+                src="/episodes/the-remembrance.png"
+                alt=""
+                fill
+                sizes="(min-width: 850px) 550px, 100vw"
+                className="object-cover"
+              />
+              <span className="video-play-label">
+                <span className="play-triangle" aria-hidden="true" />
+                Watch on YouTube ↗
+              </span>
+            </a>
             <p className="invite-note">
               From The Remembrance, Episode X of the Transmission Series.
             </p>
