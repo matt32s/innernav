@@ -19,5 +19,12 @@ The production build generates 24 pages. Lint and the dependency audit pass. Bro
 
 The verified existing-publisher destination remains awaited through the existing authentication handoff. Public pages truthfully explain that the free publication is being prepared and signup is not open. Podcast episodes remain forthcoming until actual releases are verified.
 
-## Queued maintenance and current workflow
-Evergreen descriptions (`0def6a4`) and page-specific social metadata (`00b963c`) remain on the existing local maintenance branch for the next genuine signup release. The signup destination and required private signed-out mobile check remain pending. `WEBSITE_WORKFLOW.md` governs source/recipient receipts, aggregate attribution, Growth feedback and release evidence. This historical plan creates no new production or deployment task.
+## Visitor-first redesign — 15:47 Vietnam, 1 January 2027
+
+Mateo authorized substantive development and deployment after checks, with immediate value, easy discovery, readable controls and faster loading. Useful improvement may ship while email signup remains honestly closed. Social's v01 visitor brief and Growth's completed acceptance handoff were opened and incorporated; exact revisions and scope are recorded in the website-owned redesign receipt.
+
+The implementation gives two recognition routes into VIII and X, an optional private reflection, a useful continuation, the ordered beginning at I, and a working YouTube discussion invitation. It removes mounted decorative motion and delays video embeds until intent. All existing routes, approved episode descriptions, IDs and assets remain accessible. Empty Podcast and unavailable email signup are not the primary journey.
+
+The release includes evergreen descriptions (`0def6a4`) and page-specific social metadata (`00b963c`). Body/action/target standards are 18px/16px/48px. Verify build, lint, private 320/390/desktop paths, keyboard, 200% text zoom, no-JavaScript, video intent and matching public metadata. Compare three cold-profile production loads per viewport using the preserved baseline protocol. Do not claim field performance or conversion gains from lab QA.
+
+`WEBSITE_WORKFLOW.md` governs source/recipient receipts, genuine opt-in verification, aggregate attribution, Growth feedback and rollback. The genuine email destination remains pending through the existing authentication handoff; this does not block the authorized functional release.

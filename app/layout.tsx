@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-import FilmGrain from "@/components/FilmGrain";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import Altimeter from "@/components/motion/Altimeter";
 import { SITE } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -30,8 +28,6 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <FilmGrain />
-        <Altimeter />
         <Nav />
         <main id="main-content">{children}</main>
         <Footer />

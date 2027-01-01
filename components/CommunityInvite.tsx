@@ -7,41 +7,40 @@ export default function CommunityInvite({
   compact?: boolean;
 }) {
   return (
-    <div
-      className={`community-invite${compact ? " community-invite-compact" : ""}`}
-    >
-      <p className="in-label text-lift">THE INNER CIRCLE / SUBSTACK</p>
-      <h2 className="section-title">
-        There is more
-        <br />
-        beneath the surface.
-      </h2>
-      <p className="section-copy">
-        Longer notes on shadow work, consciousness and the questions that stay
-        with us. A quieter place to explore the work together.
+    <div className="community-invite">
+      <p className="eyebrow">Continue at your own pace</p>
+      <h2>Bring your questions into the conversation.</h2>
+      <p>
+        What did you recognize in the story? You can watch the latest episode
+        and share your own reflection in its YouTube discussion.
       </p>
       {COMMUNITY.subscribeUrl ? (
         <>
           <a className="in-btn in-btn-primary" href={COMMUNITY.subscribeUrl}>
-            JOIN THE FREE PUBLICATION <span aria-hidden="true">↗</span>
+            Join the free publication <span aria-hidden="true">↗</span>
           </a>
-          <p className="invite-note">
-            Free on Substack. Choose whether to subscribe on the next page.
+          <p className="supporting-copy">
+            Choose whether to subscribe on the publication’s own page.
           </p>
         </>
       ) : (
         <>
-          <Link className="in-btn" href={compact ? "/community" : "/podcast"}>
-            {compact
-              ? "EXPLORE THE NEXT LAYER"
-              : "FOLLOW THE CONTINUING CONVERSATION"}
-            <span aria-hidden="true"> ↗</span>
-          </Link>
-          <p className="invite-note">
-            The free publication is being prepared. Email signup is not open
-            yet.
+          <a
+            className="in-btn in-btn-primary"
+            href="https://www.youtube.com/watch?v=7VMG5pfd9Rc"
+          >
+            Join the conversation on YouTube <span aria-hidden="true">↗</span>
+          </a>
+          <p className="supporting-copy">
+            Deeper writing is being prepared. Email signup is not open yet.
           </p>
         </>
+      )}
+      {compact && (
+        <Link prefetch={false} className="text-link" href="/community">
+          A place for reflection and connection{" "}
+          <span aria-hidden="true">→</span>
+        </Link>
       )}
     </div>
   );

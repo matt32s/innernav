@@ -1,57 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import SignalScan from "@/components/motion/SignalScan";
+import VideoPlayer from "@/components/VideoPlayer";
 import CommunityInvite from "@/components/CommunityInvite";
 import { podcastEpisodes } from "@/lib/content/publications";
-import { SOCIALS } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "The Personal Podcast",
   description:
-    "The personal podcast from Inner Navigation. Reflections on the inner work and living the process, in a format of fifteen minutes or less.",
+    "Personal reflections on the inner work and living the process. Learn about the next format and watch a reflection from the published series.",
   path: "/podcast",
 });
 
 export default function Podcast() {
   return (
     <div className="in-shell editorial-page">
-      <SignalScan className="editorial-intro">
-        <p className="in-label text-lift">THE CONVERSATION CONTINUES</p>
-        <h1 className="page-title">
-          The personal
-          <br />
-          <em>podcast.</em>
-        </h1>
+      <div className="editorial-intro">
+        <p className="eyebrow">The next chapter</p>
+        <h1>The personal podcast.</h1>
         <p className="page-lead">
-          Closer to the thought. Closer to the moment.
+          Shorter reflections on what it means to live the work.
         </p>
         <p className="section-copy">
-          The Transmission Series documented a transformation across ten
-          episodes. The podcast is the next format. Shorter, personal
-          reflections on the questions that surface while living the work.
+          The new format is planned as personal conversations of fifteen minutes
+          or less. The Transmission Series remains the place to watch the story
+          that came before it.
         </p>
-        <div className="format-strip">
-          <span>PERSONAL REFLECTIONS</span>
-          <span>15 MINUTES OR LESS</span>
-          <span>ON YOUTUBE</span>
-        </div>
-      </SignalScan>
-      {podcastEpisodes.length > 0 ? (
-        <section className="podcast-episodes" aria-label="Podcast episodes">
+      </div>
+      {podcastEpisodes.length ? (
+        <section
+          className="podcast-episodes"
+          aria-label="Published podcast episodes"
+        >
           {podcastEpisodes.map((episode) => (
-            <article className="in-card p-8" key={episode.youtubeId}>
-              <p className="in-label text-lift">
-                {episode.durationMinutes} MINUTES
-              </p>
-              <h2 className="feature-title">{episode.title}</h2>
-              <p className="section-copy">{episode.description}</p>
+            <article className="in-card p-6" key={episode.youtubeId}>
+              <p className="eyebrow">{episode.durationMinutes} minutes</p>
+              <h2>{episode.title}</h2>
+              <p>{episode.description}</p>
               <a
-                className="in-btn"
+                className="in-btn mt-6"
                 href={`https://www.youtube.com/watch?v=${episode.youtubeId}`}
               >
-                WATCH ON YOUTUBE ↗
+                Watch on YouTube ↗
               </a>
             </article>
           ))}
@@ -59,51 +49,38 @@ export default function Podcast() {
       ) : (
         <section className="podcast-origin">
           <div>
-            <p className="in-label text-lift">BEFORE THE FIRST CONVERSATION</p>
-            <h2 className="section-title">
-              The work continues
-              <br />
-              beyond the series.
-            </h2>
+            <p className="eyebrow">
+              While the first podcast episode is in preparation
+            </p>
+            <h2>A reflection you can watch now.</h2>
             <p className="section-copy">
-              The first podcast episodes are forthcoming. Until then, this
-              chapter from Transmission X reflects on doing shadow work while
-              making the series.
+              In this existing chapter of Transmission X, Mateo reflects on
+              doing shadow work while making the series.
             </p>
             <a
-              className="in-btn"
+              className="text-link mt-4"
               href="https://www.youtube.com/watch?v=7VMG5pfd9Rc&t=308s"
             >
-              WATCH THE CHAPTER / 5:08 ↗
+              Watch this chapter on YouTube, from 5:08 ↗
             </a>
           </div>
           <div>
-              <a
-                className="in-card relative block aspect-video overflow-hidden"
-                href="https://www.youtube.com/watch?v=7VMG5pfd9Rc&t=308s"
-                aria-label="Watch Doing Shadow Work While Making This Series from 5:08 on YouTube"
-              >
-                <Image
-                  src="/episodes/the-remembrance.png"
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 650px, 100vw"
-                  className="object-cover"
-                />
-                <span className="feature-play" aria-hidden="true">↗</span>
-              </a>
+            <VideoPlayer
+              videoId="7VMG5pfd9Rc"
+              title="Doing Shadow Work While Making This Series"
+              poster="/episodes/the-remembrance.png"
+              start={308}
+              label="Watch this reflection"
+            />
             <p className="invite-note">
-              FROM THE TRANSMISSION SERIES / THE REMEMBRANCE
+              From The Remembrance, Episode X of the Transmission Series.
             </p>
           </div>
         </section>
       )}
       <div className="editorial-links">
-        <a className="text-link" href={SOCIALS.youtube.url}>
-          FOLLOW ON YOUTUBE ↗
-        </a>
-        <Link className="text-link" href="/transmission">
-          EXPLORE THE COMPLETE SERIES →
+        <Link prefetch={false} className="text-link" href="/transmission">
+          Watch all ten Transmissions →
         </Link>
       </div>
       <CommunityInvite compact />

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EpisodeBanner } from "@/components/EpisodeCard";
-import Datalink from "@/components/motion/Datalink";
-import SignalScan from "@/components/motion/SignalScan";
-import TuneIn from "@/components/motion/TuneIn";
+import VideoPlayer from "@/components/VideoPlayer";
+import CommunityInvite from "@/components/CommunityInvite";
+import { recognitionFor } from "@/lib/content/journey";
 import {
   bySlug,
   episodes,
   publishedEpisodes,
   CHANNEL_URL,
 } from "@/lib/content/episodes";
-import { SITE, SOCIALS } from "@/lib/content/site";
+import { SITE } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
@@ -54,9 +54,11 @@ export default async function EpisodePage({
   const previous = publishedEpisodes[episodeIndex - 1];
   const next =
     episodeIndex >= 0 ? publishedEpisodes[episodeIndex + 1] : undefined;
+  const recognition = recognitionFor(ep.slug);
+  const related = recognition ? bySlug(recognition.relatedSlug) : undefined;
 
   return (
-    <article className="mx-auto max-w-4xl px-5 py-24">
+    <article className="in-shell editorial-page max-w-4xl">
       {/* VideoObject schema: live episodes only, SEO for the series */}
       {ep.status === "live" && ep.youtubeId && (
         <script
@@ -86,32 +88,23 @@ export default async function EpisodePage({
           }}
         />
       )}
-      <SignalScan>
-        {/* datalink type-in: one of exactly two surfaces */}
-        <p className="in-label mb-4 text-lift">
-          <Datalink
-            text={`TRANSMISSION · FL370 · EP.${String(ep.number).padStart(2, "0")}`}
-          />
+      <div className="episode-intro">
+        <p className="eyebrow">
+          Episode {String(ep.number).padStart(2, "0")} · {ep.title}
         </p>
-        <TuneIn as="h1" className="in-display text-3xl text-cloud md:text-4xl">
-          {ep.title.toUpperCase()}
-        </TuneIn>
-        <p className="mt-4 text-sm text-haze">{ep.hook}</p>
-      </SignalScan>
+        <h1 className="episode-heading">{recognition?.question ?? ep.title}</h1>
+        <p>{recognition?.description ?? ep.hook}</p>
+      </div>
 
       {/* Player: plays in place, never ejects */}
-      <div className="mt-12">
+      <div className="episode-watch">
         {ep.status === "live" && ep.youtubeId ? (
-          <div className="in-card aspect-video overflow-hidden">
-            <iframe
-              className="h-full w-full"
-              src={`https://www.youtube-nocookie.com/embed/${ep.youtubeId}`}
-              title={ep.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-          </div>
+          <VideoPlayer
+            videoId={ep.youtubeId}
+            title={ep.title}
+            poster={ep.thumb}
+            preload
+          />
         ) : ep.status === "live" ? (
           <div className="in-card overflow-hidden">
             <EpisodeBanner episode={ep} tall />
@@ -142,19 +135,55 @@ export default async function EpisodePage({
         )}
       </div>
 
-      <SignalScan className="mt-10">
-        <div>
-          <h2 className="in-label text-lift">ABOUT THIS TRANSMISSION</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-haze">
-            {ep.description}
-          </p>
-        </div>
-      </SignalScan>
+      <div className="watch-alternative">
+        <a
+          className="text-link"
+          href={
+            ep.youtubeId
+              ? `https://www.youtube.com/watch?v=${ep.youtubeId}`
+              : CHANNEL_URL
+          }
+        >
+          Watch on YouTube <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      {recognition && (
+        <section
+          className="episode-reflection"
+          aria-labelledby="reflection-title"
+        >
+          <div className="reflection-panel">
+            <div>
+              <p className="eyebrow">Try this privately</p>
+              <h2 id="reflection-title">
+                A question to take into your own day.
+              </h2>
+            </div>
+            <div>
+              <p>{recognition.reflection}</p>
+              <ol>
+                {recognition.prompts.map((prompt) => (
+                  <li key={prompt}>{prompt}</li>
+                ))}
+              </ol>
+              <p className="supporting-copy mt-4">
+                Keep your answer private. You can simply notice what comes up.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="episode-about">
+        <h2>About {ep.title}</h2>
+        <p>{ep.description}</p>
+      </section>
 
       {ep.chapters && (
         <section className="mt-10" aria-labelledby="episode-chapters">
-          <h2 id="episode-chapters" className="in-label text-lift">
-            A WAY INTO THIS TRANSMISSION
+          <h2 id="episode-chapters" className="eyebrow">
+            A chapter from the full episode
           </h2>
           {ep.chapters.map((chapter) => (
             <a
@@ -170,46 +199,45 @@ export default async function EpisodePage({
         </section>
       )}
 
-      {/* Other surfaces */}
-      <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-        <a
-          href={
-            ep.youtubeId
-              ? `https://www.youtube.com/watch?v=${ep.youtubeId}`
-              : CHANNEL_URL
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          className="in-label text-haze in-hover-signal"
-        >
-          {ep.youtubeId ? "WATCH ON YOUTUBE ↗" : "YOUTUBE CHANNEL ↗"}
-        </a>
-        <a
-          href={SOCIALS.instagram.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="in-label text-haze in-hover-signal"
-        >
-          INSTAGRAM · {SOCIALS.instagram.handle}
-        </a>
-      </div>
+      {related && recognition && (
+        <section className="continue-card">
+          <h2>Continue with {related.title}.</h2>
+          <p>{recognition.relatedReason}</p>
+          <Link
+            prefetch={false}
+            className="in-btn"
+            href={`/transmission/${related.slug}`}
+          >
+            Watch {related.title} <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      )}
+      <CommunityInvite compact />
       <nav className="episode-pagination" aria-label="Continue the series">
         {previous ? (
-          <Link className="text-link" href={`/transmission/${previous.slug}`}>
+          <Link
+            prefetch={false}
+            className="text-link"
+            href={`/transmission/${previous.slug}`}
+          >
             ← {previous.numeral} / {previous.title}
           </Link>
         ) : (
-          <Link className="text-link" href="/transmission">
-            ← THE COMPLETE ARCHIVE
+          <Link prefetch={false} className="text-link" href="/transmission">
+            ← All ten episodes
           </Link>
         )}
         {next ? (
-          <Link className="text-link" href={`/transmission/${next.slug}`}>
+          <Link
+            prefetch={false}
+            className="text-link"
+            href={`/transmission/${next.slug}`}
+          >
             {next.numeral} / {next.title} →
           </Link>
         ) : (
-          <Link className="text-link" href="/podcast">
-            THE CONVERSATION CONTINUES →
+          <Link prefetch={false} className="text-link" href="/community">
+            Continue the conversation →
           </Link>
         )}
       </nav>

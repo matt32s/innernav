@@ -8,12 +8,12 @@ type ShareImage = {
   height?: number;
 };
 
-// Unchanged January release hero capture, with no episode-specific artwork.
+// Unchanged visitor-first homepage capture, separate from episode artwork.
 const siteShareImage: ShareImage = {
-  url: "/site-share.png",
-  alt: "Inner Navigation. The direction is inward, with the navigation instrument.",
-  width: 1440,
-  height: 1000,
+  url: "/site-share-community.png",
+  alt: "Inner Navigation with Mateo. What keeps repeating in your life? Find a place to start.",
+  width: 1200,
+  height: 630,
 };
 
 export function pageMetadata({

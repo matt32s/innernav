@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Episode } from "@/lib/content/episodes";
-import StaticShimmer from "@/components/motion/StaticShimmer";
 
 /* Banner: real still when episode.thumb exists, atmospheric gradient
    otherwise. The art has baked-in typography, so with a thumb the slot is
@@ -49,19 +48,11 @@ export function EpisodeBanner({
           {episode.numeral}
         </span>
       )}
-      <span
-        className="in-label absolute bottom-3 left-4 text-cloud"
-        style={{ opacity: 0.7 }}
-      >
-        FL370 · EP.{String(episode.number).padStart(2, "0")}
-      </span>
       {episode.status === "incoming" && (
         <span className="in-label absolute bottom-3 right-4 text-haze/70">
           INCOMING
         </span>
       )}
-      {/* dead signal: incoming transmissions have no signal yet */}
-      {episode.status === "incoming" && <StaticShimmer />}
     </div>
   );
 }
@@ -70,18 +61,17 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
   return (
     <Link
       href={`/transmission/${episode.slug}`}
-      className="in-card in-episode-card block h-full overflow-hidden"
+      prefetch={false}
+      className="episode-card"
     >
       <EpisodeBanner episode={episode} />
-      <div className="p-6">
+      <div className="episode-card-copy">
         <p className="in-label text-lift">
-          EPISODE {episode.numeral}
-          {episode.status === "incoming" ? " · INCOMING" : ""}
+          Episode {String(episode.number).padStart(2, "0")}
+          {episode.status === "incoming" ? " · Coming later" : ""}
         </p>
-        <h3 className="mt-3 text-xl font-extralight tracking-wide text-cloud">
-          {episode.title}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-haze">{episode.hook}</p>
+        <h3>{episode.title}</h3>
+        <p>{episode.hook}</p>
       </div>
     </Link>
   );

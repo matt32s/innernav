@@ -1,6 +1,6 @@
 # Website workflow and connecting loop
 
-Updated 1 January 2027 for the website-owned instruction audit. This file records scope and evidence. The latest scoped human direction and actual platform restrictions govern each action.
+Updated 1 January 2027 for Mateo's 15:47 Vietnam visitor-first redesign direction. This file records scope and evidence. The latest scoped human direction and actual platform restrictions govern each action.
 
 ## Locations and release state
 
@@ -8,13 +8,13 @@ Updated 1 January 2027 for the website-owned instruction audit. This file record
 | --- | --- |
 | Canonical repository | `G:/MATEO/INNER_NAV_OS/InnerNavigation_Website/innernav` |
 | GitHub and production | `matt32s/innernav`, production `main`, https://www.inner-nav.com/ |
-| Deployed application | `f8d222c3d0a513a90a6031fa717056991e945e46` |
-| Queued maintenance | Existing `codex/dimensional-site-20270101` review worktree, evergreen `0def6a4` and social metadata `00b963c`, held locally |
+| Rollback application | `f8d222c3d0a513a90a6031fa717056991e945e46`; verify the latest deployed revision in the release receipt |
+| Current work | Existing `codex/dimensional-site-20270101` worktree, visitor-first redesign incorporating evergreen `0def6a4` and social metadata `00b963c` |
 | Review worktree | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/innernav-dimensional`, sharing G's Git storage |
 | Scratch QA | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-qa` |
 | Source recovery | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-backups/release-f8d222c/verification.json` |
 
-Verify current refs and deployment state when resuming. The instruction audit changes repository documentation locally. It grants no public release, social submission, account creation or spend.
+Verify current refs and deployment state when resuming. Mateo explicitly authorized today's visitor-first improvement and deployment after verification, including useful functional improvements while signup remains honestly closed. This creates no authority for social submission, account creation or spend.
 
 ## Shared source of truth
 
@@ -42,7 +42,7 @@ Original final cover sources already checked against the published artwork are
 - X at `G:/MATEO/INNER_NAV_OS/02_PRODUCTION/PODCAST/EP10_FULL_20261221/COVER/THUMBNAIL EPISODE 10.png`.
 - VIII at `G:/MATEO/INNER_NAV_OS/02_PRODUCTION/EP08/THUMBNAILS/EP08_THE_COLLECTIVE_SHADOW_v04_4K.png`.
 
-The queued neutral share image is an unchanged January hero capture. `public/og.png` is Episode VI artwork and must retain that provenance. A local test or source image alone grants no new public use.
+General share imagery is an unchanged capture of the approved site experience, separate from episode art. Preserve earlier captures. `public/og.png` is Episode VI artwork and must retain that provenance.
 
 POD01 revision 0 is a preparation contract with no approved recording, public identity or release. Later department receipts supersede its older blanket statement that no recipients have accepted preparation. Social's preparation pickup exists. Website records its own actual check and HOLD separately. This does not establish content or release acceptance.
 
@@ -69,7 +69,17 @@ Social's return must establish publisher ownership from actual publisher control
 
 Website then privately checks the exact signed-out mobile route, redirects, identity, free path, accessible email/consent interface and desktop behavior. Form/route verification and confirmed subscriber delivery are separate outcomes. Submit no test subscription without authority for that specific address/test.
 
-The next genuine release also requires one private signed-out mobile preview and a deployed share-tag recheck. The local metadata patch already passed build, lint and 286 rendered assertions over 16 routes. General canonical and Open Graph URLs agree, social text is page-specific, and episodes retain their own artwork. Public tags still represent the older deployed release until an authorized genuine signup release.
+Any release enabling genuine signup requires one private signed-out mobile preview of that exact route. Other authorized functional improvements can ship with truthful closed signup. Every affected release requires a private mobile/desktop preview and a deployed share-tag recheck. The earlier local metadata patch passed 286 rendered assertions over 16 routes; recheck it with the final release rather than treating old evidence as a current pass.
+
+## Visitor-first design and performance contract
+
+Social's v01 [visitor brief](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/OPERATING_MODEL_20270101/PUBLISHING_MARKETING/VISITOR_JOURNEY_20270101/BRIEF.md) and [Growth acceptance handoff](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/returns/GROWTH_ANALYTICS_20270101/WEBSITE_REDESIGN_QA_20270101.md) were opened and accepted for this implementation. Their source hashes and scope are in the website-owned `WEBSITE_COMMUNITY_REDESIGN_20270101.json` receipt under `website-owner-records` in the January workspace. This records Website pickup, not another owner's acceptance of the release.
+
+The journey is recognition, a matching published episode, an optional private reflection, a useful continuation and an authentic community invitation. VIII and X are topic entry points; Episode I remains the ordered beginning. Never collect reflection answers or relabel the verified X chapter as a different scene. Keep the empty Podcast secondary and offer a working YouTube discussion route while email signup is closed.
+
+Use body text at least 18px, action labels at least 16px and standalone targets at least 48px. Check 320px, 390px, desktop, 200% text zoom, keyboard and no-JavaScript paths. Value and a useful start action belong on the first narrow screen. No continuous decorative motion or boot sequence is mounted. Load video embeds only after intent, retaining actual watch links for fallback.
+
+Cold-load baseline uses three fresh Chrome profiles per viewport, desktop 1440×1000 and mobile 390×844, DPR1, unthrottled CPU/network, eight-second observation. Baseline median LCP was 2.768s desktop and 1.980s mobile; connection setup contributed substantially. Compare production under the same protocol, report individual samples and medians, and distinguish local preview checks from production performance. Lab checks do not establish field INP, real visitor understanding or conversion uplift.
 
 ## Attribution and aggregate feedback
 
@@ -89,9 +99,9 @@ Email opens may include privacy proxies. Clicks may include automation. Podcast 
 
 1. Read current scope, holds, branch/dirty state, source versions and previous operation results. Keep one website writer and preserve other departments' records.
 2. Open the exact approved source and destination. Produce the website-side receipt and affected-page checks.
-3. For application changes run build/lint and affected desktop/mobile, keyboard, pause/reduced-motion, no-JavaScript and metadata checks. Use the actual signed-out provider route for opt-in verification when available.
+3. For application changes run build/lint and affected desktop/mobile, keyboard, reduced-motion, no-JavaScript, readability, target-size, functional-path and metadata checks. Use the actual signed-out provider route for opt-in verification when available.
 4. Preview privately. Verify canonical/OG/Twitter fields, image provenance and the actual CTA. Preserve the source/QA evidence and a recoverable pre-release reference.
-5. Deploy only after the current release authority and genuine destination gate are satisfied. A Git push, successful build and public deployment are separate receipts.
+5. Deploy after current release authority and affected checks pass. The genuine destination gate applies to enabling signup; an honest closed state may accompany an otherwise authorized functional release. A Git push, successful build and public deployment are separate receipts.
 6. Verify normal public URLs, actual deployment revision and the affected route/metadata. Return Website's receipt to Growth with aggregate-only measurement provenance. Recipient pickup remains pending until that owner actually opens it.
 7. Update only the website checkpoint and its own receipt last. Shared rollup owners reconcile their records. Leave the existing login and analytics gaps explicit.
 

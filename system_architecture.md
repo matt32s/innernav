@@ -2,12 +2,12 @@
 - Content pattern: typed .ts files in lib/content; pages import, never hardcode episode data.
 - Design tokens: Tailwind v4 @theme in app/globals.css → utilities bg-ink/text-cloud/border-frequency etc.
 - Component classes (.in-btn, .in-card, .in-label, .in-display, .in-input) live in globals.css, not Tailwind plugins.
-- Episode player logic: live+youtubeId → embed; live w/o id → channel CTA; incoming → banner state. All in app/transmission/[slug]/page.tsx.
-- The gallery shows all episode records with an Incoming label for unpublished ones. The sitemap and homepage feature use live records with a YouTube ID, ordered by episode number.
+- Episode player logic: live+youtubeId → local poster with a native watch link, then embed only after intent; live w/o id → channel CTA; incoming → banner state. Page composition is in app/transmission/[slug]/page.tsx; player state is isolated in components/VideoPlayer.tsx.
+- The gallery shows all episode records with an Incoming label for unpublished ones. The sitemap uses live records with a YouTube ID. Homepage topic choices are curated in lib/content/journey.ts; the ordered beginning remains Episode I.
 - Font: geist npm package (NOT next/font/google — blocked fetch + slower). Variable: --font-geist-sans.
 - params are Promise<> in Next 16 dynamic routes — always await.
 
-## 1 January 2027 dimensional release
+## Historical 1 January 2027 dimensional release (f8d222c)
 - Mateo authorized the new dimensional design and deployment. Original palette and episode slugs remain. IX `_hHD1-JSWL0` and X `7VMG5pfd9Rc` are verified public releases. X is titled The Remembrance and is the homepage feature.
 - The original publication covers for IX and X are served at `/episodes/the-integration-protocol.jpg` and `/episodes/the-remembrance.png`. I–VIII retain their existing assets.
 - `NavigationSphere` uses actual CSS 3D transforms, Motion pointer springs and a pause control. Offscreen or hidden scenes pause. Reduced motion is static. The decorative halo is clipped at its own scene boundary.
@@ -17,15 +17,15 @@
 - Rollback source is `d84c109b61decdbd92cee49af116d10ce1e91f77`. Work was isolated in `codex/dimensional-site-20270101` to keep other production lanes untouched.
 - Local verification passed the 24-page production build, lint, dependency audit, responsive geometry, keyboard menu, motion pause, reduced-motion and no-JavaScript checks. X playback and English captions were observed in a signed-out mobile browser. The Podcast chapter uses a local clickable cover linked to the verified 5:08 YouTube chapter.
 
-## Prepared for the next genuine signup release
+## Earlier metadata preparation, included in the visitor-first release
 - Community and Podcast metadata descriptions are evergreen, without availability claims that could become stale when a verified subscription URL or first podcast episode is added.
-- Share metadata uses `lib/metadata.ts` for explicit canonical, Open Graph and Twitter fields. General pages reuse `/site-share.png`, an unchanged 1440×1000 capture of the deployed January hero. It includes a thin scrollbar and is not a separately commissioned card. Individual Transmissions retain their own artwork, title and synopsis on both social formats.
+- Share metadata uses `lib/metadata.ts` for explicit canonical, Open Graph and Twitter fields. The earlier preparation used `/site-share.png`, an unchanged 1440×1000 capture of the dimensional hero, preserved as an asset. The visitor-first release uses `/site-share-community.png`, an unchanged 1200×630 capture of its new homepage. Individual Transmissions retain their own artwork, title and synopsis on both social formats.
 - Read-only public HTML checks confirmed the deployed Community, Podcast and archive pages inherited homepage social fields. The local fix passed 286 rendered assertions over 16 routes, plus build and lint. Visible page bodies, components, styles and existing assets matched the released source after line-ending normalization. Exact evidence is retained in `website-qa/metadata-maintenance` in the local workspace.
 - The Substack destination is still unverified. Signed-out mobile signup must be tested against the genuine free opt-in route when that destination is available. This preparation does not enable signup or request another sign-in.
-- Before the next genuine signup release, verify one private signed-out mobile preview of the genuine free opt-in journey. After deployment, recheck the public share tags. This patch remains local with the existing evergreen preparation.
+- Before enabling genuine signup, verify one private signed-out mobile preview of the exact free opt-in journey. The visitor-first release includes this metadata patch under the later functional-release authority and requires a public share-tag recheck.
 - Other episode upload dates remain optional maintenance and require verified source dates.
 
-## Motion system (motion@12, import from "motion/react")
+## Retained motion source (unmounted from current public routes)
 Rule: all motion is transform/opacity only (one sanctioned 0.7s blur pass in TuneIn,
 letter-spacing in TuneIn/boot by spec) and every component guards useReducedMotion():
 reduced renders final state instantly, mounts nothing animated, skips the boot.
@@ -37,17 +37,24 @@ Inventory (components/motion/ unless noted):
 - FrequencyWave is retained and currently unused by the dimensional homepage.
 - SignalScan — section reveal wrapper: 1px frequency line sweeps, children stagger 80ms.
   Pass grid classes via className to stagger cards; itemClassName styles wrappers.
-- TuneIn — h1/h2/eyebrow resolve from blur + wide tracking; Eyebrow (Footer.tsx) uses it.
+- TuneIn — retained h1/h2/eyebrow reveal. Current Eyebrow is plain server-rendered text.
 - AmberPulse — breathing amber dot (nav + divider centerpoints), CSS keyframes.
-- app/template.tsx — VHS route glitch, entry-only, <250ms: jitter + frequency/signal
-  tint flashes + grain spike. Ghosts are tint overlays, not DOM copies (by choice).
-- Altimeter — fixed right-edge FL000-FL370 scroll tape, lg+ only, rAF-throttled (layout).
+- app/template.tsx now returns its children directly. The earlier VHS route glitch was removed in the visitor-first release.
+- Altimeter and FilmGrain are retained source, unmounted from layout.
 - StaticShimmer — dead-signal flicker on incoming EpisodeBanner only; live stays still.
-- Datalink is active in the episode-page eyebrow. Its legacy RewireForm use is retained but that form is currently unmounted.
-Card lift is pure CSS: .in-episode-card / .in-episode-numeral in globals.css.
+- Datalink and its legacy RewireForm are retained source, unmounted from public pages.
+Current global CSS provides static layout, readable typography, focus states and responsive controls. Old motion classes are no longer part of the public experience.
+
+## Current visitor-first redesign
+
+Mateo's 15:47 Vietnam direction on 1 January authorizes a substantive visitor-first redesign and deployment. It supersedes the earlier emphasis on 3D spectacle and permits a functional release with honest closed signup. Social v01 and Growth's completed QA handoff were opened; exact hashes and bounded acceptance are in the website-owned redesign receipt. Their proposals informed the two VIII/X entry points, optional private reflection and useful continuation. Existing episode descriptions, slugs, IDs and artwork remain unchanged.
+
+Public pages are server rendered. Only the accessible mobile menu and intent-loaded video player require client interaction. No decorative motion or YouTube embed is mounted before intent. Body text is at least 18px, action labels 16px, standalone targets 48px. A working YouTube discussion route replaces the closed signup loop; the absent email destination and absent Podcast release remain explicit. No reflection answers or emails are collected.
+
+Verify the current release with build, lint, actual private mobile/desktop paths, zoom, keyboard, no-JavaScript, rendered metadata and matched cold-profile production measurements. Full methodology, rollback and recipient return rules are in WEBSITE_WORKFLOW.md. Earlier measurements below are historical, not a current acceptance result.
 
 ## Website-owned instruction and interface audit
-`AGENTS.md` preserves the generated Next guide and adds website-only scope. `WEBSITE_WORKFLOW.md` is the current source/receipt/attribution/release procedure. Canonical application remains deployed `f8d222c`; the review branch holds `0def6a4` and `00b963c`. Repository instruction reconciliation is local documentation work.
+`AGENTS.md` preserves the generated Next guide and adds website-only scope. `WEBSITE_WORKFLOW.md` is the current source/receipt/attribution/release procedure. At the earlier audit, the deployed application was `f8d222c` and metadata commits `0def6a4` and `00b963c` were local. The later visitor-first release includes those patches. Check its website-owned release receipt for the actual deployed revision.
 
 POD01 revision 0 is preparation only. The website-owned intake receipt records an actual source read with HOLD for approved public material and the genuine destination. No new recipient acceptance by another owner is inferred. Substack authentication/destination and the existing analytics property/event definitions remain unresolved. No accepted UTM taxonomy was found. QA sample traffic and null metrics remain separate from audience results.
 

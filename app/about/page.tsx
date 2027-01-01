@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Footer";
-import SignalScan from "@/components/motion/SignalScan";
-import TuneIn from "@/components/motion/TuneIn";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,15 +12,13 @@ export const metadata: Metadata = pageMetadata({
 
 export default function About() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-24">
-      <SignalScan className="text-center">
-        <Eyebrow>THE OBSERVER</Eyebrow>
-        <TuneIn as="h1" className="in-display text-3xl text-cloud md:text-4xl">
-          ABOUT
-        </TuneIn>
-      </SignalScan>
+    <section className="in-shell editorial-page max-w-3xl">
+      <div className="editorial-intro">
+        <Eyebrow>About Inner Navigation</Eyebrow>
+        <h1>One personal process, shared while it is happening.</h1>
+      </div>
 
-      <SignalScan className="mt-16 space-y-8 text-sm leading-relaxed text-haze">
+      <div className="space-y-6 text-haze">
         <p>
           I am Mateo. I fly the Airbus A320 for a living. I document my own
           transformation for a reason.
@@ -48,11 +44,15 @@ export default function About() {
           If the work speaks to you, start with the series. The conversation
           continues through the personal podcast and the deeper writing to come.
         </p>
-      </SignalScan>
+      </div>
 
       <div className="mt-14 text-center">
-        <Link href="/transmission" className="in-btn">
-          WATCH TRANSMISSION
+        <Link
+          prefetch={false}
+          href="/transmission/the-collapse"
+          className="in-btn"
+        >
+          Start with Episode 1
         </Link>
       </div>
     </section>

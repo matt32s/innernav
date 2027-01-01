@@ -2,93 +2,93 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { NAV_LINKS } from "@/lib/content/site";
-import AmberPulse from "@/components/motion/AmberPulse";
-
-function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname.startsWith(href);
-}
 
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  function active(href: string) {
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  }
 
   return (
-    <header className="site-header border-b border-frequency/20">
-      <div className="in-shell flex items-center justify-between gap-5 py-3">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
+      <div className="in-shell header-inner">
         <Link
+          prefetch={false}
           href="/"
-          className="brand-wordmark in-label text-cloud"
-          style={{ fontWeight: 300 }}
+          className="brand-wordmark"
+          onClick={() => setOpen(false)}
         >
           <span className="brand-mark" aria-hidden="true">
             IN
           </span>
-          INNER NAVIGATION
+          Inner Navigation
         </Link>
-
-        {/* desktop */}
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((l) => {
-            const active = isActive(pathname, l.href);
-            return (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`in-label flex min-h-11 items-center text-[9px] transition-colors ${
-                  active
-                    ? "border-b border-lift text-cloud"
-                    : "text-haze hover:text-lift"
-                }`}
-              >
-                {l.label}
-              </Link>
-            );
-          })}
-          {/* amber indicator dot, breathing */}
-          <AmberPulse />
+        <nav className="desktop-nav" aria-label="Primary">
+          {NAV_LINKS.map((link) => (
+            <Link
+              prefetch={false}
+              key={link.href}
+              href={link.href}
+              aria-current={active(link.href) ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
-
-        {/* mobile trigger */}
         <button
+          ref={trigger}
           type="button"
-          className="in-label min-h-11 text-haze lg:hidden"
+          className="menu-button"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen(!open)}
         >
-          {open ? "CLOSE" : "MENU"}
+          {open ? "Close" : "Menu"}
         </button>
       </div>
-
-      {/* mobile menu */}
+      <noscript>
+        <style>{".menu-button { display: none; }"}</style>
+        <nav
+          className="mobile-nav in-shell"
+          aria-label="Mobile without JavaScript"
+        >
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </noscript>
       {open && (
         <nav
           id="mobile-nav"
+          className="mobile-nav in-shell"
           aria-label="Mobile"
-          className="border-t border-frequency/20 bg-ink lg:hidden"
         >
-          <ul className="in-shell py-4">
-            {NAV_LINKS.map((l) => {
-              const active = isActive(pathname, l.href);
-              return (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className={`in-label block py-3 ${
-                      active ? "text-cloud" : "text-haze"
-                    }`}
-                  >
-                    {active && <AmberPulse className="mr-3 align-middle" />}
-                    {l.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          {NAV_LINKS.map((link) => (
+            <Link
+              prefetch={false}
+              key={link.href}
+              href={link.href}
+              aria-current={active(link.href) ? "page" : undefined}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
       )}
     </header>

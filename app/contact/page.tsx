@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/Footer";
-import SignalScan from "@/components/motion/SignalScan";
-import TuneIn from "@/components/motion/TuneIn";
 import { SOCIALS } from "@/lib/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -13,51 +11,46 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Contact() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-24">
-      <SignalScan className="text-center">
-        <Eyebrow>SIGNAL IN</Eyebrow>
-        <TuneIn as="h1" className="in-display text-3xl text-cloud md:text-4xl">
-          CONTACT
-        </TuneIn>
-        <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-haze">
+    <section className="in-shell editorial-page">
+      <div className="editorial-intro">
+        <Eyebrow>Keep in touch</Eyebrow>
+        <h1>Find Inner Navigation.</h1>
+        <p className="section-copy mt-6">
           Find Inner Navigation on Instagram and YouTube.
         </p>
-      </SignalScan>
+      </div>
 
-      <SignalScan
-        className="mt-16 grid gap-6 sm:grid-cols-2"
-        itemClassName="h-full"
-      >
+      <div className="mt-8 max-w-xl">
         <div className="in-card h-full p-8">
-          <p className="in-label text-lift">SURFACES</p>
+          <p className="eyebrow">The official channels</p>
           <div className="mt-4 space-y-3">
             <a
               href={SOCIALS.youtube.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="in-label block text-haze in-hover-signal"
+              className="text-link flex text-haze in-hover-signal"
             >
-              YOUTUBE · {SOCIALS.youtube.handle}
+              YouTube · {SOCIALS.youtube.handle}
             </a>
             <a
               href={SOCIALS.tiktok.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="in-label block text-haze in-hover-signal"
+              className="text-link flex text-haze in-hover-signal"
             >
-              TIKTOK · {SOCIALS.tiktok.handle}
+              TikTok · {SOCIALS.tiktok.handle}
             </a>
             <a
               href={SOCIALS.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="in-label block text-haze in-hover-signal"
+              className="text-link flex text-haze in-hover-signal"
             >
-              INSTAGRAM · {SOCIALS.instagram.handle}
+              Instagram · {SOCIALS.instagram.handle}
             </a>
           </div>
         </div>
-      </SignalScan>
+      </div>
     </section>
   );
 }

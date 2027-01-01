@@ -2,7 +2,7 @@
   name: "Inner Navigation",
   url: "https://www.inner-nav.com",
   description:
-    "An exploration of the inner world. Watch the Transmission Series, follow the personal podcast, and go deeper into shadow work, consciousness and lived transformation.",
+    "Personal stories about the patterns we repeat. Watch Mateo’s Transmission Series, try a private reflection, and continue the conversation.",
 };
 
 export const SOCIALS = {
@@ -18,11 +18,10 @@ export const SOCIALS = {
 };
 
 export const NAV_LINKS = [
-  { href: "/", label: "HOME" },
-  { href: "/transmission", label: "TRANSMISSIONS" },
-  { href: "/podcast", label: "PODCAST" },
-  { href: "/community", label: "GO DEEPER" },
-  { href: "/about", label: "ABOUT" },
+  { href: "/", label: "Start here" },
+  { href: "/transmission", label: "Watch" },
+  { href: "/about", label: "About" },
+  { href: "/community", label: "Stay connected" },
 ] as const;
 
 /* Pre-launch switch: false hides every price and purchase CTA sitewide and
