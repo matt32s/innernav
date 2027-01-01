@@ -5,7 +5,7 @@ import SignalScan from "@/components/motion/SignalScan";
 export const metadata: Metadata = {
   title: "Go Deeper",
   description:
-    "A quieter space for longer notes on shadow work, consciousness, spiritual inquiry and the human experience. Free Substack publication forthcoming.",
+    "Reflective writing, spiritual inquiry and conversation about shadow work, consciousness and the human experience with Inner Navigation.",
   alternates: { canonical: "/community" },
 };
 

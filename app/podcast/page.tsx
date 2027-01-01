@@ -9,7 +9,7 @@ import { SOCIALS } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "The Personal Podcast",
   description:
-    "The next chapter of Inner Navigation. Personal reflections on the work, in a new format of fifteen minutes or less. First episodes forthcoming.",
+    "The personal podcast from Inner Navigation. Reflections on the inner work and living the process, in a format of fifteen minutes or less.",
   alternates: { canonical: "/podcast" },
 };
 

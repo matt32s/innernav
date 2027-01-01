@@ -17,6 +17,11 @@
 - Rollback source is `d84c109b61decdbd92cee49af116d10ce1e91f77`. Work was isolated in `codex/dimensional-site-20270101` to keep other production lanes untouched.
 - Local verification passed the 24-page production build, lint, dependency audit, responsive geometry, keyboard menu, motion pause, reduced-motion and no-JavaScript checks. X playback and English captions were observed in a signed-out mobile browser. The Podcast chapter uses a local clickable cover linked to the verified 5:08 YouTube chapter.
 
+## Prepared for the next genuine signup release
+- Community and Podcast metadata descriptions are evergreen, without availability claims that could become stale when a verified subscription URL or first podcast episode is added.
+- The Substack destination is still unverified. Signed-out mobile signup must be tested against the genuine free opt-in route when that destination is available. This preparation does not enable signup or request another sign-in.
+- Other episode upload dates remain optional maintenance and require verified source dates.
+
 ## Motion system (motion@12, import from "motion/react")
 Rule: all motion is transform/opacity only (one sanctioned 0.7s blur pass in TuneIn,
 letter-spacing in TuneIn/boot by spec) and every component guards useReducedMotion():
