@@ -8,7 +8,7 @@ npm run dev        # local
 npm run build      # verify (passes, zero TS errors)
 
 ## Deploy (Vercel)
-Review the local changes and get Mateo's approval before deploying to production.
+Use the latest scoped release authority and the gates in `WEBSITE_WORKFLOW.md`. The current signup maintenance remains held for the authentic approved destination and required private route checks.
 Production is hosted on Vercel. The GitHub repository is `matt32s/innernav`, with `main` as its default branch.
 Mateo authorized the dimensional website release and production deployment on 1 January 2027. Future changes follow the current approval scope.
 
@@ -32,7 +32,7 @@ Mateo authorized the dimensional website release and production deployment on 1 
 ## Podcast and free publication
 - Podcast episodes are distinct from the ten Transmissions. Add only verified public podcast episodes, each no longer than 15 minutes, to `podcastEpisodes`.
 - The chapter linked on `/podcast` is identified as Transmission X, starting at 5:08. It is not listed as a podcast release.
-- No Substack publisher or free subscription URL is verified yet. The existing browser session is signed out. Sign in to the existing account, verify the publisher and its free subscription page, and set `COMMUNITY.subscribeUrl` only then.
+- No Substack publisher or free subscription URL is verified yet. The existing authentication handoff remains recorded. Await the verified existing-publisher destination through Social, then validate its free route before binding `COMMUNITY.subscribeUrl`.
 - While that field is empty, the public site explains that email signup is not open. It collects no email addresses. The retained legacy form also displays an unavailable state without a configured endpoint.
 
 ## Design and motion
@@ -42,3 +42,8 @@ The navigation instrument uses CSS 3D geometry with pointer springs. It has a pa
 ## Rollback
 The pre-release production commit is `d84c109b61decdbd92cee49af116d10ce1e91f77`.
 The dimensional release is one isolated commit. Reverting that release commit on `main` restores the prior source and retriggers Vercel. Preserve later work if other commits have landed. The prior production deployment also remains in Vercel history.
+
+## Current owner workflow
+Read `AGENTS.md`, `system_architecture.md` and `WEBSITE_WORKFLOW.md` for canonical locations, actual deployed versus queued work, producer receipts, source assets, aggregate attribution and release/rollback checks. The deployed application is `f8d222c`; local maintenance includes `0def6a4` and `00b963c`.
+
+The verified independent release backup is recorded at `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-backups/release-f8d222c/verification.json`. It covers the deployed release and earlier history. Preserve its restore evidence and scratch QA.
