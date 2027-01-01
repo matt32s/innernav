@@ -18,11 +18,6 @@ export default function Home() {
           The same reaction. The need to prove yourself. The feeling that life
           can start once one more thing is in place.
         </p>
-        <p className="welcome-context">
-          Mateo looks at these patterns in his own life, while he is still
-          inside them. Find something you recognize, watch the full story, and
-          take a question into your own day.
-        </p>
         <div className="action-row">
           <a className="in-btn in-btn-primary" href="#start-here">
             Find a place to start <span aria-hidden="true">↓</span>
@@ -35,6 +30,11 @@ export default function Home() {
             Watch from Episode 1 <span aria-hidden="true">→</span>
           </Link>
         </div>
+        <p className="welcome-context">
+          Mateo looks at these patterns in his own life, while he is still
+          inside them. Find something you recognize, watch the full story, and
+          take a question into your own day.
+        </p>
       </section>
 
       <section
