@@ -10,6 +10,7 @@ Podcast is still a separate forthcoming format; the existing native 5:08 link re
 The prior live `ea07ede` revision is rollback for this release. Local `22b9976` was a short-phone refinement of the rejected layout and was never deployed. Exact release, checks, independent Growth handoff and limitations belong in `WEBSITE_EXPLORATION_DECK_20270101.json` under the January workspace's `website-owner-records`.
 
 ## Content conventions
+- `EpisodeCard` supplies responsive image sizes matching the three-column desktop and single-column phone collection. Preserve the original assets; let the image pipeline serve the appropriate variant. Shared `EpisodeBanner` retains its separate default for other contexts. Update hints alongside actual grid breakpoint changes.
 - Content pattern: typed .ts files in lib/content; pages import, never hardcode episode data.
 - Design tokens: Tailwind v4 @theme in app/globals.css → utilities bg-ink/text-cloud/border-frequency etc.
 - Component classes (.in-btn, .in-card, .in-label, .in-display, .in-input) live in globals.css, not Tailwind plugins.

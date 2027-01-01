@@ -11,9 +11,11 @@ import type { Episode } from "@/lib/content/episodes";
 export function EpisodeBanner({
   episode,
   tall = false,
+  sizes = "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw",
 }: {
   episode: Episode;
   tall?: boolean;
+  sizes?: string;
 }) {
   return (
     <div
@@ -31,7 +33,7 @@ export function EpisodeBanner({
             alt=""
             fill
             className="object-cover object-center"
-            sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"
+            sizes={sizes}
           />
           {/* ink scrims: bottom-left for the callsign, top-right for the numeral */}
           <div
@@ -64,7 +66,10 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
       prefetch={false}
       className="episode-card"
     >
-      <EpisodeBanner episode={episode} />
+      <EpisodeBanner
+        episode={episode}
+        sizes="(min-width: 1201px) 384px, (min-width: 481px) 50vw, calc(100vw - 5rem - 4px)"
+      />
       <div className="episode-card-copy">
         <p className="in-label text-lift">
           Episode {String(episode.number).padStart(2, "0")}
