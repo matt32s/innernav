@@ -12,6 +12,7 @@ import {
   CHANNEL_URL,
 } from "@/lib/content/episodes";
 import { SITE, SOCIALS } from "@/lib/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return episodes.map((e) => ({ slug: e.slug }));
@@ -26,15 +27,15 @@ export async function generateMetadata({
   const ep = bySlug(slug);
   if (!ep) return { title: "Transmission" };
   return {
-    title: `${ep.title} · EP.${String(ep.number).padStart(2, "0")}`,
-    description: ep.hook,
-    alternates: { canonical: `/transmission/${ep.slug}` },
-    openGraph: {
+    ...pageMetadata({
       title: `${ep.title} · EP.${String(ep.number).padStart(2, "0")}`,
       description: ep.description,
-      url: `/transmission/${ep.slug}`,
-      ...(ep.thumb ? { images: [{ url: ep.thumb }] } : {}),
-    },
+      path: `/transmission/${ep.slug}`,
+      image: ep.thumb
+        ? { url: ep.thumb, alt: `${ep.title}, Transmission ${ep.numeral}` }
+        : undefined,
+    }),
+    description: ep.hook,
     ...(ep.status === "incoming" ? { robots: { index: false } } : {}),
   };
 }

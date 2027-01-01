@@ -19,7 +19,10 @@
 
 ## Prepared for the next genuine signup release
 - Community and Podcast metadata descriptions are evergreen, without availability claims that could become stale when a verified subscription URL or first podcast episode is added.
+- Share metadata uses `lib/metadata.ts` for explicit canonical, Open Graph and Twitter fields. General pages reuse `/site-share.png`, an unchanged 1440×1000 capture of the deployed January hero. It includes a thin scrollbar and is not a separately commissioned card. Individual Transmissions retain their own artwork, title and synopsis on both social formats.
+- Read-only public HTML checks confirmed the deployed Community, Podcast and archive pages inherited homepage social fields. The local fix passed 286 rendered assertions over 16 routes, plus build and lint. Visible page bodies, components, styles and existing assets matched the released source after line-ending normalization. Exact evidence is retained in `website-qa/metadata-maintenance` in the local workspace.
 - The Substack destination is still unverified. Signed-out mobile signup must be tested against the genuine free opt-in route when that destination is available. This preparation does not enable signup or request another sign-in.
+- Before the next genuine signup release, verify one private signed-out mobile preview of the genuine free opt-in journey. After deployment, recheck the public share tags. This patch remains local with the existing evergreen preparation.
 - Other episode upload dates remain optional maintenance and require verified source dates.
 
 ## Motion system (motion@12, import from "motion/react")

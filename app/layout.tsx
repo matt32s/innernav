@@ -6,31 +6,18 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Altimeter from "@/components/motion/Altimeter";
 import { SITE } from "@/lib/content/site";
-import { latestPublishedEpisode } from "@/lib/content/episodes";
-
-const shareImage = latestPublishedEpisode?.thumb ?? "/og.png";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
+  ...pageMetadata({
+    title: SITE.name,
+    description: SITE.description,
+    path: "/",
+  }),
   metadataBase: new URL(SITE.url),
   title: {
     default: "Inner Navigation",
     template: "%s · Inner Navigation",
-  },
-  description: SITE.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Inner Navigation",
-    description: SITE.description,
-    url: SITE.url,
-    siteName: SITE.name,
-    type: "website",
-    images: [{ url: shareImage }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Inner Navigation",
-    description: SITE.description,
-    images: [shareImage],
   },
 };
 

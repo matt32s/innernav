@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import CommunityInvite from "@/components/CommunityInvite";
 import SignalScan from "@/components/motion/SignalScan";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Go Deeper",
   description:
     "Reflective writing, spiritual inquiry and conversation about shadow work, consciousness and the human experience with Inner Navigation.",
-  alternates: { canonical: "/community" },
-};
+  path: "/community",
+});
 
 const inquiries = [
   {

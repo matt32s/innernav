@@ -5,13 +5,14 @@ import SignalScan from "@/components/motion/SignalScan";
 import CommunityInvite from "@/components/CommunityInvite";
 import { podcastEpisodes } from "@/lib/content/publications";
 import { SOCIALS } from "@/lib/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Personal Podcast",
   description:
     "The personal podcast from Inner Navigation. Reflections on the inner work and living the process, in a format of fifteen minutes or less.",
-  alternates: { canonical: "/podcast" },
-};
+  path: "/podcast",
+});
 
 export default function Podcast() {
   return (

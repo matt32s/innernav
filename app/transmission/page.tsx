@@ -4,13 +4,14 @@ import { Eyebrow } from "@/components/Footer";
 import SignalScan from "@/components/motion/SignalScan";
 import TuneIn from "@/components/motion/TuneIn";
 import { episodes, publishedEpisodes } from "@/lib/content/episodes";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Transmission",
   description:
     "The complete ten-part Transmission Series. Shadow work, consciousness and a personal transformation documented from inside the process.",
-  alternates: { canonical: "/transmission" },
-};
+  path: "/transmission",
+});
 
 export default function TransmissionIndex() {
   return (
