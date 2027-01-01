@@ -71,7 +71,7 @@ export default function Footer() {
       <div className="in-shell">
         <p className="footer-brand">Inner Navigation</p>
         <p className="footer-intro">
-          Personal stories. Honest questions. A place to keep looking.
+          Shadow work. Consciousness. The human experience.
         </p>
         <nav aria-label="Footer" className="footer-nav">
           {NAV_LINKS.map((l) => (
@@ -79,8 +79,8 @@ export default function Footer() {
               {l.label}
             </Link>
           ))}
-          <Link prefetch={false} href="/podcast">
-            Podcast
+          <Link prefetch={false} href="/">
+            Explore
           </Link>
           <Link prefetch={false} href="/contact">
             Contact

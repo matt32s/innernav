@@ -8,10 +8,10 @@ type ShareImage = {
   height?: number;
 };
 
-// Unchanged visitor-first homepage capture, separate from episode artwork.
+// Unchanged exploration workspace capture; episode pages retain their own art.
 const siteShareImage: ShareImage = {
-  url: "/site-share-community.png",
-  alt: "Inner Navigation with Mateo. What keeps repeating in your life? Find a place to start.",
+  url: "/site-share-deck.png",
+  alt: "Inner Navigation. The direction is inward. A 3D navigation instrument alongside the Transmission collection.",
   width: 1200,
   height: 630,
 };

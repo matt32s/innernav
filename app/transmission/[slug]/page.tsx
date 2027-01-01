@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { EpisodeBanner } from "@/components/EpisodeCard";
 import VideoPlayer from "@/components/VideoPlayer";
 import CommunityInvite from "@/components/CommunityInvite";
-import { recognitionFor } from "@/lib/content/journey";
 import {
   bySlug,
   episodes,
@@ -54,8 +53,6 @@ export default async function EpisodePage({
   const previous = publishedEpisodes[episodeIndex - 1];
   const next =
     episodeIndex >= 0 ? publishedEpisodes[episodeIndex + 1] : undefined;
-  const recognition = recognitionFor(ep.slug);
-  const related = recognition ? bySlug(recognition.relatedSlug) : undefined;
 
   return (
     <article className="in-shell editorial-page max-w-4xl">
@@ -89,11 +86,18 @@ export default async function EpisodePage({
         />
       )}
       <div className="episode-intro">
+        <Link
+          prefetch={false}
+          className="text-link episode-back"
+          href="/transmission"
+        >
+          ← Transmission collection
+        </Link>
         <p className="eyebrow">
           Episode {String(ep.number).padStart(2, "0")} · {ep.title}
         </p>
-        <h1 className="episode-heading">{recognition?.question ?? ep.title}</h1>
-        <p>{recognition?.description ?? ep.hook}</p>
+        <h1 className="episode-heading">{ep.title}</h1>
+        <p>{ep.hook}</p>
       </div>
 
       {/* Player: plays in place, never ejects */}
@@ -148,33 +152,6 @@ export default async function EpisodePage({
         </a>
       </div>
 
-      {recognition && (
-        <section
-          className="episode-reflection"
-          aria-labelledby="reflection-title"
-        >
-          <div className="reflection-panel">
-            <div>
-              <p className="eyebrow">Try this privately</p>
-              <h2 id="reflection-title">
-                A question to take into your own day.
-              </h2>
-            </div>
-            <div>
-              <p>{recognition.reflection}</p>
-              <ol>
-                {recognition.prompts.map((prompt) => (
-                  <li key={prompt}>{prompt}</li>
-                ))}
-              </ol>
-              <p className="supporting-copy mt-4">
-                Keep your answer private. You can simply notice what comes up.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-
       <section className="episode-about">
         <h2>About {ep.title}</h2>
         <p>{ep.description}</p>
@@ -199,19 +176,6 @@ export default async function EpisodePage({
         </section>
       )}
 
-      {related && recognition && (
-        <section className="continue-card">
-          <h2>Continue with {related.title}.</h2>
-          <p>{recognition.relatedReason}</p>
-          <Link
-            prefetch={false}
-            className="in-btn"
-            href={`/transmission/${related.slug}`}
-          >
-            Watch {related.title} <span aria-hidden="true">→</span>
-          </Link>
-        </section>
-      )}
       <CommunityInvite compact />
       <nav className="episode-pagination" aria-label="Continue the series">
         {previous ? (

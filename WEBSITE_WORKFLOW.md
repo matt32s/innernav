@@ -1,6 +1,6 @@
 # Website workflow and connecting loop
 
-Updated 1 January 2027 for Mateo's 15:47 Vietnam visitor-first redesign direction. This file records scope and evidence. The latest scoped human direction and actual platform restrictions govern each action.
+Updated 1 January 2027 for Mateo's 17:04 Vietnam creative correction. This file records scope and evidence. The latest scoped human direction and actual platform restrictions govern each action.
 
 ## Locations and release state
 
@@ -8,13 +8,13 @@ Updated 1 January 2027 for Mateo's 15:47 Vietnam visitor-first redesign directio
 | --- | --- |
 | Canonical repository | `G:/MATEO/INNER_NAV_OS/InnerNavigation_Website/innernav` |
 | GitHub and production | `matt32s/innernav`, production `main`, https://www.inner-nav.com/ |
-| Rollback application | `f8d222c3d0a513a90a6031fa717056991e945e46`; verify the latest deployed revision in the release receipt |
-| Current work | Existing `codex/dimensional-site-20270101` worktree, visitor-first redesign incorporating evergreen `0def6a4` and social metadata `00b963c` |
+| Rollback application | `ea07edea1c7520f0f78a886562f1b0e89df61eab`; earlier dimensional identity `f8d222c`; verify the latest deployed revision in the release receipt |
+| Current work | Existing `codex/dimensional-site-20270101` worktree, 3D exploration workspace incorporating earlier metadata fixes |
 | Review worktree | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/innernav-dimensional`, sharing G's Git storage |
 | Scratch QA | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-qa` |
 | Source recovery | `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-backups/release-f8d222c/verification.json` |
 
-Verify current refs and deployment state when resuming. Mateo explicitly authorized today's visitor-first improvement and deployment after verification, including useful functional improvements while signup remains honestly closed. This creates no authority for social submission, account creation or spend.
+Verify current refs and deployment state when resuming. Mateo explicitly authorized the 17:04 futuristic minimalist exploration workspace and deployment after verification, including useful functional improvements while signup remains honestly closed. This supersedes the question-led presentation. This creates no authority for social submission, account creation or spend.
 
 ## Shared source of truth
 
@@ -71,13 +71,13 @@ Website then privately checks the exact signed-out mobile route, redirects, iden
 
 Any release enabling genuine signup requires one private signed-out mobile preview of that exact route. Other authorized functional improvements can ship with truthful closed signup. Every affected release requires a private mobile/desktop preview and a deployed share-tag recheck. The earlier local metadata patch passed 286 rendered assertions over 16 routes; recheck it with the final release rather than treating old evidence as a current pass.
 
-## Visitor-first design and performance contract
+## Exploration, readability and performance contract
 
-Social's v01 [visitor brief](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/OPERATING_MODEL_20270101/PUBLISHING_MARKETING/VISITOR_JOURNEY_20270101/BRIEF.md) and [Growth acceptance handoff](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/returns/GROWTH_ANALYTICS_20270101/WEBSITE_REDESIGN_QA_20270101.md) were opened and accepted for this implementation. Their source hashes and scope are in the website-owned `WEBSITE_COMMUNITY_REDESIGN_20270101.json` receipt under `website-owner-records` in the January workspace. This records Website pickup, not another owner's acceptance of the release.
+Social's v01 [visitor brief](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/OPERATING_MODEL_20270101/PUBLISHING_MARKETING/VISITOR_JOURNEY_20270101/BRIEF.md) and [Growth acceptance handoff](G:/MATEO/INNER_NAV_OS/00_SYSTEM/OPERATIONS/returns/GROWTH_ANALYTICS_20270101/WEBSITE_REDESIGN_QA_20270101.md) informed the earlier `ea07ede` release. Source hashes and bounded pickup are in `WEBSITE_COMMUNITY_REDESIGN_20270101.json` under the January workspace's `website-owner-records`. Growth subsequently accepted its checked visitor experience with a short-phone follow-up. Mateo's 17:04 correction supersedes its question/episode/reflection presentation; retain the readability, honesty and measurement safeguards.
 
-The journey is recognition, a matching published episode, an optional private reflection, a useful continuation and an authentic community invitation. VIII and X are topic entry points; Episode I remains the ordered beginning. Never collect reflection answers or relabel the verified X chapter as a different scene. Keep the empty Podcast secondary and offer a working YouTube discussion route while email signup is closed.
+The current experience is an exploration app with Transmissions, Podcast and Deeper sections. Present the approved episodes simply as a collection, with their original titles and ordered routes. Do not map visitor questions or problems to episodes, add private-reflection funnels, or use sales-like leading copy. The compact dimensional navigation instrument and original identity belong in the workspace. Podcast and deeper publication availability must remain explicit. Use the existing working YouTube discussion route while email signup is closed; never relabel the verified X chapter as a new podcast episode.
 
-Use body text at least 18px, action labels at least 16px and standalone targets at least 48px. Check short 320×568 screens as well as 390px, desktop, 200% text zoom, keyboard and no-JavaScript paths. Value and a useful start action belong on the first narrow screen at normal text size. Keep essential actions ahead of extended introduction copy in semantic reading order when needed. Enlarged text must reflow without clipping; do not shrink it to force an entire introduction above the fold. No continuous decorative motion or boot sequence is mounted. Load video embeds only after intent, retaining actual watch links for fallback.
+Use body text at least 18px, action labels at least 16px and standalone targets at least 48px. Check short 320×568 screens as well as 390px, desktop, 200% text zoom, keyboard and no-JavaScript paths. The available sections must be discoverable on the first narrow screen at normal text size. Preserve semantic reading order; enlarged text must reflow without clipping. The compact CSS 3D instrument starts static and rotates only after visibility is established, with pause, hidden-tab and reduced-motion guards. Reserve control space to avoid hydration shift. No boot sequence or full-screen noise is mounted. Load video embeds only after intent, retaining actual watch links for fallback.
 
 Cold-load baseline uses three fresh Chrome profiles per viewport, desktop 1440×1000 and mobile 390×844, DPR1, unthrottled CPU/network, eight-second observation. Baseline median LCP was 2.768s desktop and 1.980s mobile; connection setup contributed substantially. Compare production under the same protocol, report individual samples and medians, and distinguish local preview checks from production performance. Lab checks do not establish field INP, real visitor understanding or conversion uplift.
 

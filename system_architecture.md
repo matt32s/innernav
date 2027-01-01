@@ -1,9 +1,20 @@
 # Save state — Inner Navigation site
+## Current creative correction — 17:04 Vietnam, 1 January 2027
+
+The exploration workspace supersedes the question-led `ea07ede` presentation. The homepage uses `ExplorationDeck` with server-rendered `Collections` slots: Transmissions, Podcast and Deeper. JavaScript enhances ordinary route anchors into keyboard-operable section tabs with shareable hashes; native pages remain available without it. Episode pages use original titles, hooks and descriptions, without recognition mappings or added private prompts. The historical `lib/content/journey.ts` is unmounted.
+
+The compact `NavigationSphere` is restored from the original CSS 3D geometry. It now uses native React and CSS variables rather than Motion imports. Its rotation starts paused until IntersectionObserver confirms visibility, pauses offscreen or in a hidden tab, and becomes static under reduced motion or without JavaScript. Its accessible control reserves layout space. Other motion utilities and full-screen grain remain unmounted. Readability floors remain 18px body, 16px action labels and 48px standalone controls, with short 320×568 and enlarged-text checks.
+
+Podcast is still a separate forthcoming format; the existing native 5:08 link remains a Transmission X chapter. Deeper offers the verified existing YouTube discussion, with honest closed email/Substack status until the genuine destination returns. No reflection answers, emails or fake subscriptions are collected. General share art must show this collection identity, preserving prior captures as historical assets.
+
+The prior live `ea07ede` revision is rollback for this release. Local `22b9976` was a short-phone refinement of the rejected layout and was never deployed. Exact release, checks, independent Growth handoff and limitations belong in `WEBSITE_EXPLORATION_DECK_20270101.json` under the January workspace's `website-owner-records`.
+
+## Content conventions
 - Content pattern: typed .ts files in lib/content; pages import, never hardcode episode data.
 - Design tokens: Tailwind v4 @theme in app/globals.css → utilities bg-ink/text-cloud/border-frequency etc.
 - Component classes (.in-btn, .in-card, .in-label, .in-display, .in-input) live in globals.css, not Tailwind plugins.
 - Episode player logic: live+youtubeId → local poster with a native watch link, then embed only after intent; live w/o id → channel CTA; incoming → banner state. Page composition is in app/transmission/[slug]/page.tsx; player state is isolated in components/VideoPlayer.tsx.
-- The gallery shows all episode records with an Incoming label for unpublished ones. The sitemap uses live records with a YouTube ID. Homepage topic choices are curated in lib/content/journey.ts; the ordered beginning remains Episode I.
+- The gallery shows all episode records with an Incoming label for unpublished ones. The sitemap uses live records with a YouTube ID. Homepage and direct collection share the approved ordered catalogue; the beginning remains Episode I.
 - Font: geist npm package (NOT next/font/google — blocked fetch + slower). Variable: --font-geist-sans.
 - params are Promise<> in Next 16 dynamic routes — always await.
 
@@ -25,7 +36,7 @@
 - Before enabling genuine signup, verify one private signed-out mobile preview of the exact free opt-in journey. The visitor-first release includes this metadata patch under the later functional-release authority and requires a public share-tag recheck.
 - Other episode upload dates remain optional maintenance and require verified source dates.
 
-## Retained motion source (unmounted from current public routes)
+## Retained motion utilities (NavigationSphere exception described above)
 Rule: all motion is transform/opacity only (one sanctioned 0.7s blur pass in TuneIn,
 letter-spacing in TuneIn/boot by spec) and every component guards useReducedMotion():
 reduced renders final state instantly, mounts nothing animated, skips the boot.
@@ -45,7 +56,7 @@ Inventory (components/motion/ unless noted):
 - Datalink and its legacy RewireForm are retained source, unmounted from public pages.
 Current global CSS provides static layout, readable typography, focus states and responsive controls. Old motion classes are no longer part of the public experience.
 
-## Current visitor-first redesign
+## Historical visitor-first release — ea07ede, superseded at 17:04
 
 Mateo's 15:47 Vietnam direction on 1 January authorizes a substantive visitor-first redesign and deployment. It supersedes the earlier emphasis on 3D spectacle and permits a functional release with honest closed signup. Social v01 and Growth's completed QA handoff were opened; exact hashes and bounded acceptance are in the website-owned redesign receipt. Their proposals informed the two VIII/X entry points, optional private reflection and useful continuation. Existing episode descriptions, slugs, IDs and artwork remain unchanged.
 

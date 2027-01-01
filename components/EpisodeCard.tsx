@@ -71,7 +71,6 @@ export default function EpisodeCard({ episode }: { episode: Episode }) {
           {episode.status === "incoming" ? " · Coming later" : ""}
         </p>
         <h3>{episode.title}</h3>
-        <p>{episode.hook}</p>
       </div>
     </Link>
   );

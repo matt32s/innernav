@@ -1,5 +1,13 @@
 # Inner Navigation dimensional site
 
+## Current implementation — 17:04 Vietnam creative correction
+
+Mateo rejected the sales-like question/funnel presentation and explicitly restored the beautiful futuristic 3D minimalist direction with a creative web-app feel. This supersedes the earlier visitor-story mapping. Build a real exploration workspace with simple Transmissions, separate Podcast and Deeper destinations; preserve readable controls, fast progressive rendering and genuine signup boundaries. Development and deployment after regression checks remain authorized.
+
+The homepage switches server-rendered collection slots in place through an accessible section navigator, with native direct route fallbacks. Restore the compact original CSS 3D instrument with pause, visibility and reduced-motion guards; avoid full-screen boot/grain and the old tiny labels. Present all ten episodes simply under their approved titles and covers. Remove recognition-question and private-reflection mappings from public pages. Keep the Podcast's preparation status and native Transmission X chapter explicit. Deeper exposes actual YouTube discussion and truthful closed publication/signup status.
+
+Verify actual 320×568, 390 mobile and desktop views, 200% text, keyboard tab/Space/arrow/Home/End behavior, focus return, native no-JavaScript navigation, motion pause/visibility/reduced mode, video intent, all preserved content/metadata and matched production loading. Capture a neutral share image of the approved workspace. Keep `ea07ede` as rollback and return the exact live revision to Growth for independent review. The local `22b9976` short-phone refinement was superseded before deployment.
+
 ## Completed dimensional release
 
 Mateo authorized development and deployment on 1 January 2027. This scope supersedes the prior visual lock. The existing aviation palette, authentic voice, original episode URLs and artwork remain the foundation.

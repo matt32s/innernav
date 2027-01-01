@@ -18,8 +18,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Current release boundary
 
-- The dimensional release `f8d222c` is the rollback baseline for the visitor-first redesign. Verify actual public revision before each release.
-- Mateo's 1 January 2027 15:47 Vietnam direction authorizes a substantive visitor-first improvement and deployment after private desktop/mobile checks, including meaningful improvement while email signup remains honestly closed. This supersedes the earlier signup-only release hold.
+- The accepted prior live revision `ea07ede` is the rollback baseline for the exploration workspace. The earlier dimensional identity is preserved at `f8d222c`. Verify actual public revision before each release.
+- Mateo's 1 January 2027 17:04 Vietnam correction supersedes the sales-like question/funnel presentation: preserve the futuristic 3D minimalist identity and build a creative, readable exploration app with simple Transmission, Podcast and Deeper sections. Do not map visitor problems to episodes or add private reflection funnels. Development and deployment after regression checks are authorized, with honest closed signup when its destination is unavailable.
 - Enable email signup only after receiving an authentic approved free opt-in destination and verifying its signed-out mobile and desktop route. Missing signup access does not block unrelated authorized functional improvements.
 - Keep the existing Substack blocker recorded once. Await the verified destination through the existing owner. Do not repeat sign-in requests, create a duplicate account, infer access from readership, or simulate signup success.
 - Social owns authorized social submission and provider receipts. Website ownership covers the website release and website-side receipt only.
@@ -28,8 +28,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 - Preserve Transmission slugs I–X, verified video IDs, exact source artwork, personal wording and current editorial direction. Keep Podcast episodes separate and verify each actual release.
 - Use typed content in `lib/content`. General share cards use neutral site imagery. Episode cards use the matching episode artwork. Optional upload dates require verified dates.
-- Preserve the established palette. Make immediate value and a useful starting action visible on a narrow first screen, including short 320×568 screens. Use body text at least 18px, action labels at least 16px and standalone targets at least 48px. Check 320×568, 390px, desktop and 200% text zoom. Put essential actions before extended introduction copy when needed; preserve semantic reading order.
-- Keep the primary experience static and fast. Mount video players only after intent, with real native watch links as no-JavaScript fallbacks. Check keyboard access, reduced motion and readable no-JavaScript content. Do not restore decorative boot delays, continuous motion or empty destination loops without a new scoped reason.
+- Preserve the established palette and dimensional identity. Make the available sections discoverable on the first narrow screen, including short 320×568 screens. Use body text at least 18px, action labels at least 16px and standalone targets at least 48px. Check 320×568, 390px, desktop and 200% text zoom. Preserve semantic reading order and simple episode titles.
+- Keep content rendering immediate. The compact CSS 3D instrument can rotate only while visible, the tab is active and reduced motion is off; provide an accessible pause control and a static no-JavaScript fallback. Avoid boot delays and full-screen noise. Mount video players only after intent, with real native watch links. Check tab keyboard behavior, no-JavaScript native navigation, reduced motion and readable reflow.
 - Measure before/after production loading with the same cold-profile protocol. Distinguish lab results, connection delay and actual audience measurements; do not infer conversions from QA.
 - Run relevant checks for the actual change. Application changes require build, lint and affected rendered/functional checks. Documentation changes require resolved references, preserved instructions and a non-mutating sample.
 - Verify real links and provider state without posting, spending, subscribing or manufacturing recipient acceptance.
