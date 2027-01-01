@@ -33,9 +33,8 @@ CSS loops (.in-amber-pulse, .in-static-shimmer, .in-cursor-blink) are also kille
 the prefers-reduced-motion block in globals.css. Reveals fire once (viewport once:true).
 
 Inventory (components/motion/ unless noted):
-- BootSequence — once-per-session overlay in layout; sessionStorage flag "inav-boot",
-  set on completion. Renders null on server and until the useEffect flag check.
-- FrequencyWave — hero-only vertical gradient drift (horizon/frequency/lift), 12s loop.
+- BootSequence is retained and currently unmounted by the root layout. Its session flag and implementation remain available for an explicitly scoped future use.
+- FrequencyWave is retained and currently unused by the dimensional homepage.
 - SignalScan — section reveal wrapper: 1px frequency line sweeps, children stagger 80ms.
   Pass grid classes via className to stagger cards; itemClassName styles wrappers.
 - TuneIn — h1/h2/eyebrow resolve from blur + wide tracking; Eyebrow (Footer.tsx) uses it.
@@ -44,5 +43,12 @@ Inventory (components/motion/ unless noted):
   tint flashes + grain spike. Ghosts are tint overlays, not DOM copies (by choice).
 - Altimeter — fixed right-edge FL000-FL370 scroll tape, lg+ only, rAF-throttled (layout).
 - StaticShimmer — dead-signal flicker on incoming EpisodeBanner only; live stays still.
-- Datalink — type-in, exactly two surfaces: episode-page eyebrow + RewireForm success.
+- Datalink is active in the episode-page eyebrow. Its legacy RewireForm use is retained but that form is currently unmounted.
 Card lift is pure CSS: .in-episode-card / .in-episode-numeral in globals.css.
+
+## Website-owned instruction and interface audit
+`AGENTS.md` preserves the generated Next guide and adds website-only scope. `WEBSITE_WORKFLOW.md` is the current source/receipt/attribution/release procedure. Canonical application remains deployed `f8d222c`; the review branch holds `0def6a4` and `00b963c`. Repository instruction reconciliation is local documentation work.
+
+POD01 revision 0 is preparation only. The website-owned intake receipt records an actual source read with HOLD for approved public material and the genuine destination. No new recipient acceptance by another owner is inferred. Substack authentication/destination and the existing analytics property/event definitions remain unresolved. No accepted UTM taxonomy was found. QA sample traffic and null metrics remain separate from audience results.
+
+The 1 January audit's public links, query behavior, native-tool status and non-mutating sample evidence are under `C:/Users/Mateo Barragan/Documents/Codex/2027-01-01/new-chat/website-qa/connecting-loop-audit`. Shared Operations/Brain instructions and rollups retain their existing owners.
