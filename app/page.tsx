@@ -1,208 +1,221 @@
 import Link from "next/link";
-import { Eyebrow, Divider, SocialIcons } from "@/components/Footer";
 import { EpisodeBanner } from "@/components/EpisodeCard";
-import FrequencyWave from "@/components/motion/FrequencyWave";
+import CommunityInvite from "@/components/CommunityInvite";
+import NavigationSphere from "@/components/motion/NavigationSphere";
 import SignalScan from "@/components/motion/SignalScan";
-import TuneIn from "@/components/motion/TuneIn";
-import { latestPublishedEpisode } from "@/lib/content/episodes";
+import {
+  latestPublishedEpisode,
+  publishedEpisodes,
+} from "@/lib/content/episodes";
 import { SOCIALS } from "@/lib/content/site";
-
-const METHOD = [
-  {
-    n: "01",
-    name: "Awareness",
-    text: "The pattern is observed while it runs. Not judged. Not fixed. Seen. Nothing changes until it is witnessed in daylight.",
-  },
-  {
-    n: "02",
-    name: "Extraction",
-    text: "The belief underneath the pattern is located and named. Where it was installed. What it was built to protect. The forensic layer.",
-  },
-  {
-    n: "03",
-    name: "Reprogramming",
-    text: "New language is placed where the old program lived. Repetition, elevated state, and the nervous system does the rest.",
-  },
-  {
-    n: "04",
-    name: "Integration",
-    text: "The new pattern is lived until it is boring. Tested in real conditions. This is where transformation stops being an event and becomes a baseline.",
-  },
-];
 
 export default function Home() {
   const latest = latestPublishedEpisode;
-
   return (
     <>
-      {/* HERO */}
-      <section className="relative mx-auto max-w-6xl overflow-hidden px-5 pb-24 pt-28 text-center md:pt-36">
-        {/* wave sits above body bg, below text */}
-        <FrequencyWave />
-        <SignalScan className="relative">
-          <Eyebrow>
-            TRANSMISSION SERIES{latest ? ` · EPISODE ${latest.numeral} LIVE` : ""}
-          </Eyebrow>
-          <TuneIn
-            as="h1"
-            className="in-display text-4xl text-cloud sm:text-6xl md:text-7xl"
-          >
-            INNER NAVIGATION
-          </TuneIn>
-          <p className="in-label mx-auto mt-8 max-w-2xl leading-loose text-haze">
-            SHADOW WORK. INNER TRANSFORMATION. REAL TIME PROCESS. NOT AFTER IT
-            IS FIGURED OUT.
+      <section className="in-hero in-shell">
+        <div className="hero-copy">
+          <p className="in-label hero-eyebrow">
+            <span className="signal-dot" /> A JOURNEY INTO THE INNER WORLD
           </p>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-haze">
-            An airline pilot&apos;s living transformation, documented in real
-            time. One series. One masterpiece. The work that everything
-            else points back to.
+          <h1 className="hero-title">
+            The direction
+            <br />
+            is <em>inward.</em>
+          </h1>
+          <p className="hero-description">
+            Shadow work. Consciousness. The human experience.
+            <br className="hidden sm:block" /> An honest exploration, from
+            inside the process.
           </p>
-          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link href="/transmission" className="in-btn">
-              WATCH TRANSMISSION
+          <div className="hero-actions">
+            <Link href="/transmission" className="in-btn in-btn-primary">
+              ENTER THE TRANSMISSIONS <span aria-hidden="true">↗</span>
             </Link>
-            {latest && (
-              <a href="#latest" className="in-btn in-btn-secondary">
-                LATEST EPISODE ↓
-              </a>
-            )}
+            <Link href="/podcast" className="text-link">
+              THE CONVERSATION CONTINUES <span aria-hidden="true">↗</span>
+            </Link>
           </div>
-        </SignalScan>
+          <p className="hero-signature">
+            INNER NAVIGATION <span>/</span> BY MATEO
+          </p>
+        </div>
+        <NavigationSphere />
+        <div className="hero-bottom">
+          <span className="in-label">AWARENESS IS THE FIRST WAYPOINT</span>
+          <a className="in-label text-link" href="#transmissions">
+            DESCEND TO EXPLORE <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </section>
 
-      <Divider />
+      <div className="flight-strip">
+        <div className="in-shell flight-strip-inner">
+          <span>
+            <i className="signal-dot" /> THE TRANSMISSION SERIES
+          </span>
+          <span>{publishedEpisodes.length} EPISODES RELEASED</span>
+          <span>ONE HUMAN JOURNEY</span>
+          <span>FL370 / FREQUENCY WITHIN</span>
+        </div>
+      </div>
 
-      {latest && (
-        <>
-          {/* LATEST TRANSMISSION */}
-          <section id="latest" className="mx-auto max-w-4xl px-5 text-center">
-            <SignalScan>
-              <Eyebrow>THE TRANSMISSION SERIES</Eyebrow>
-              <TuneIn as="h2" className="in-display text-2xl text-cloud md:text-3xl">
-                LATEST TRANSMISSION
-              </TuneIn>
-              <div className="in-card in-episode-card mt-10 overflow-hidden text-left">
-                {/* the biggest element on the page is clickable */}
-                <Link
-                  href={`/transmission/${latest.slug}`}
-                  className="block"
-                  aria-label={`Open transmission: ${latest.title}`}
-                >
-                  <EpisodeBanner episode={latest} tall />
-                  <div className="px-8 pt-8">
-                    <p className="in-label text-lift">EPISODE {latest.numeral}</p>
-                    <h3 className="mt-3 text-2xl font-extralight tracking-wide text-cloud">
-                      {latest.title}
-                    </h3>
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-haze">
-                      {latest.description}
-                    </p>
-                  </div>
-                </Link>
-                <div className="flex flex-wrap items-center gap-4 p-8">
-                  <Link
-                    href={`/transmission/${latest.slug}`}
-                    className="in-btn inline-block"
-                  >
-                    OPEN TRANSMISSION
-                  </Link>
-                  <a
-                    href={`https://www.youtube.com/watch?v=${latest.youtubeId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="in-btn in-btn-secondary inline-block"
-                  >
-                    WATCH ON YOUTUBE
-                  </a>
-                </div>
-              </div>
-            </SignalScan>
-          </section>
-
-          <Divider />
-        </>
-      )}
-
-      {/* WHAT IS AVAILABLE */}
-      <section className="mx-auto max-w-6xl px-5">
-        <SignalScan className="grid gap-6 md:grid-cols-3" itemClassName="h-full">
-          <Link href="/transmission" className="in-card block h-full p-8">
-            <p className="in-label text-lift">THE MASTERPIECE</p>
-            <h3 className="mt-4 text-xl font-extralight tracking-wide text-cloud">
-              Transmission Series
-            </h3>
-            <p className="mt-4 text-sm leading-relaxed text-haze">
-              The architecture of one man&apos;s transformation, documented as
-              it happens. Not after it is resolved. This is the work everything
-              else points back to.
+      <section id="transmissions" className="in-shell feature-section">
+        <SignalScan className="section-heading">
+          <p className="in-label text-lift">01 / THE TRANSMISSION ARCHIVE</p>
+          <div className="heading-row">
+            <h2 className="section-title">
+              From the collapse.
+              <br />
+              To the remembrance.
+            </h2>
+            <p className="section-copy">
+              Ten transmissions. One transformation, documented as it happened.
+              The patterns. The shadow. The work of meeting yourself.
             </p>
-          </Link>
-        </SignalScan>
-      </section>
-
-      <Divider />
-
-      {/* METHOD */}
-      <section className="mx-auto max-w-5xl px-5 text-center">
-        <SignalScan>
-          <Eyebrow>THE METHOD</Eyebrow>
-          <TuneIn as="h2" className="in-display text-2xl text-cloud md:text-3xl">
-            SUBCONSCIOUS REPROGRAMMING
-          </TuneIn>
-          <div className="mt-12 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {METHOD.map((m) => (
-              <div key={m.n} className="in-card p-6">
-                <p className="text-3xl font-extralight text-frequency/60">
-                  {m.n}
-                </p>
-                <h3 className="in-label mt-4 text-cloud">
-                  {m.name.toUpperCase()}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-haze">
-                  {m.text}
-                </p>
-              </div>
-            ))}
           </div>
         </SignalScan>
+        {latest && (
+          <div className="feature-grid">
+            <Link
+              className="feature-art in-episode-card"
+              href={`/transmission/${latest.slug}`}
+              aria-label={`Watch ${latest.title}`}
+            >
+              <EpisodeBanner episode={latest} tall />
+              <span className="feature-play" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+            <SignalScan className="feature-copy">
+              <p className="in-label text-lift">
+                EPISODE {latest.numeral} / SERIES FINALE
+              </p>
+              <h3 className="feature-title">{latest.title}</h3>
+              <p className="section-copy">{latest.description}</p>
+              <Link href={`/transmission/${latest.slug}`} className="in-btn">
+                WATCH THE FINAL TRANSMISSION <span aria-hidden="true">↗</span>
+              </Link>
+              <Link href="/transmission" className="text-link">
+                EXPLORE ALL {publishedEpisodes.length} TRANSMISSIONS{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </SignalScan>
+          </div>
+        )}
       </section>
 
-      <Divider />
+      <section className="podcast-band">
+        <div className="in-shell podcast-preview">
+          <div className="waveform-art" aria-hidden="true">
+            <span className="waveform-orbit" />
+            <div className="waveform-bars">
+              {Array.from({ length: 39 }, (_, index) => (
+                <i
+                  key={index}
+                  style={{
+                    height: `${15 + Math.abs(Math.sin(index * 0.61) * Math.cos(index * 0.19)) * 75}%`,
+                    animationDelay: `${index * -0.12}s`,
+                  }}
+                />
+              ))}
+            </div>
+            <span className="waveform-caption">
+              IN CONVERSATION / INNER NAVIGATION
+            </span>
+          </div>
+          <SignalScan>
+            <p className="in-label text-lift">02 / THE PERSONAL PODCAST</p>
+            <h2 className="section-title">
+              Less production.
+              <br />
+              Closer to the process.
+            </h2>
+            <p className="section-copy">
+              The series is complete. The inquiry keeps moving. Personal
+              reflections on what it means to live this work, in conversations
+              of fifteen minutes or less.
+            </p>
+            <Link href="/podcast" className="in-btn">
+              DISCOVER THE NEXT CHAPTER <span aria-hidden="true">↗</span>
+            </Link>
+          </SignalScan>
+        </div>
+      </section>
 
-      {/* NETWORK */}
-      <section className="mx-auto max-w-3xl px-5 text-center">
+      <section className="in-shell deeper-section">
+        <div className="deeper-symbol" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <i />
+        </div>
         <SignalScan>
-          <Eyebrow>FIND THE SIGNAL</Eyebrow>
-          <TuneIn as="h2" className="in-display text-2xl text-cloud md:text-3xl">
-            NETWORK
-          </TuneIn>
-          <p className="mt-6 text-sm text-haze">One signal, many surfaces.</p>
-          <div className="mt-8 flex flex-col items-center gap-4">
-            <a
-              href={SOCIALS.youtube.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="in-label text-haze in-hover-signal"
-            >
-              YOUTUBE · {SOCIALS.youtube.handle}
-            </a>
+          <CommunityInvite compact />
+        </SignalScan>
+      </section>
+
+      <section className="in-shell waypoints">
+        <div className="waypoints-intro">
+          <p className="in-label text-lift">FOLLOW THE SIGNAL</p>
+          <h2>
+            The same inquiry.
+            <br />
+            Different depths.
+          </h2>
+        </div>
+        <div className="waypoint">
+          <span className="in-label">01 / DISCOVER</span>
+          <strong>
+            Small moments.
+            <br />
+            Real reflections.
+          </strong>
+          <span>
             <a
               href={SOCIALS.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="in-label text-haze in-hover-signal"
             >
-              INSTAGRAM · {SOCIALS.instagram.handle}
+              INSTAGRAM ↗
             </a>
-            <div className="mt-4">
-              <SocialIcons size={14} />
-            </div>
-          </div>
-        </SignalScan>
+            <a
+              href={SOCIALS.tiktok.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TIKTOK ↗
+            </a>
+          </span>
+        </div>
+        <a
+          href={SOCIALS.youtube.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="waypoint"
+        >
+          <span className="in-label">02 / EXPLORE</span>
+          <strong>
+            Stay with
+            <br />
+            the question.
+          </strong>
+          <span>
+            YOUTUBE <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <Link href="/community" className="waypoint">
+          <span className="in-label">03 / GO DEEPER</span>
+          <strong>
+            Read. Reflect.
+            <br />
+            Stay connected.
+          </strong>
+          <span>
+            THE COMMUNITY <span aria-hidden="true">↗</span>
+          </span>
+        </Link>
       </section>
-
-      <Divider />
     </>
   );
 }

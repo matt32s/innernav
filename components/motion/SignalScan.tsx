@@ -57,7 +57,7 @@ export default function SignalScan({
     };
   }, [reduced]);
 
-  const show = !armed || seen;
+  const show = reduced || !armed || seen;
 
   const container: Variants = {
     hidden: {},

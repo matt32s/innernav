@@ -37,6 +37,15 @@ export function SocialIcons({ size = 16 }: { size?: number }) {
           <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8 0-1.6-.1-3.2-.4-4.8ZM10 15.2V8.8L15.2 12 10 15.2Z" />
         </svg>
       </a>
+      <a
+        href={SOCIALS.tiktok.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`TikTok ${SOCIALS.tiktok.handle}`}
+        className="in-label text-[9px] text-signal in-hover-signal"
+      >
+        TIKTOK
+      </a>
     </div>
   );
 }
@@ -92,7 +101,7 @@ export default function Footer() {
           {DISCLAIMER}
         </p>
         <p className="in-label mt-8 text-haze/60">
-          © 2026 INNER NAVIGATION. ALL RIGHTS RESERVED.
+          © {new Date().getUTCFullYear()} INNER NAVIGATION. ALL RIGHTS RESERVED.
         </p>
       </div>
     </footer>

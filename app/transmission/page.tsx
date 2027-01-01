@@ -8,21 +8,23 @@ import { episodes, publishedEpisodes } from "@/lib/content/episodes";
 export const metadata: Metadata = {
   title: "Transmission",
   description:
-    "The Transmission Series documents one man's transformation in real time.",
+    "The complete ten-part Transmission Series. Shadow work, consciousness and a personal transformation documented from inside the process.",
+  alternates: { canonical: "/transmission" },
 };
 
 export default function TransmissionIndex() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-24">
       <SignalScan className="text-center">
-        <Eyebrow>THE MASTERPIECE</Eyebrow>
+        <Eyebrow>THE COMPLETE ARCHIVE / I–X</Eyebrow>
         <TuneIn as="h1" className="in-display text-3xl text-cloud md:text-4xl">
           TRANSMISSION SERIES
         </TuneIn>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-haze">
-          {publishedEpisodes.length} transmissions released. The architecture of
-          a transformation, recorded from inside it. Currently transforming. Not
-          already healed.
+          {publishedEpisodes.length} transmissions. The architecture of a
+          transformation, recorded from inside it. From The Collapse to The
+          Remembrance. Start at the beginning, or follow the question that
+          brought you here.
         </p>
       </SignalScan>
       <SignalScan

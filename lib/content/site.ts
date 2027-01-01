@@ -2,7 +2,7 @@
   name: "Inner Navigation",
   url: "https://www.inner-nav.com",
   description:
-    "Shadow work. Inner transformation. Real time process. An airline pilot's living transformation, documented as it happens.",
+    "An exploration of the inner world. Watch the Transmission Series, follow the personal podcast, and go deeper into shadow work, consciousness and lived transformation.",
 };
 
 export const SOCIALS = {
@@ -11,13 +11,18 @@ export const SOCIALS = {
     handle: "@mateo.innernav",
     url: "https://www.instagram.com/mateo.innernav/",
   },
+  tiktok: {
+    handle: "@mateo.innernav",
+    url: "https://www.tiktok.com/@mateo.innernav",
+  },
 };
 
 export const NAV_LINKS = [
   { href: "/", label: "HOME" },
-  { href: "/transmission", label: "EPISODES" },
+  { href: "/transmission", label: "TRANSMISSIONS" },
+  { href: "/podcast", label: "PODCAST" },
+  { href: "/community", label: "GO DEEPER" },
   { href: "/about", label: "ABOUT" },
-  { href: SOCIALS.instagram.url, label: "INSTAGRAM" },
 ] as const;
 
 /* Pre-launch switch: false hides every price and purchase CTA sitewide and

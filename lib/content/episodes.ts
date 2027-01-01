@@ -12,6 +12,9 @@ export interface Episode {
   status: EpisodeStatus;
   /** Path under /public. Absent = atmospheric banner (incoming episodes). */
   thumb?: string;
+  publishedAt?: string;
+  duration?: string;
+  chapters?: { name: string; startOffset: number }[];
 }
 
 export const CHANNEL_URL = "https://www.youtube.com/@Inner-Nav";
@@ -118,22 +121,30 @@ export const episodes: Episode[] = [
     number: 9,
     numeral: "IX",
     title: "The Integration Protocol",
-    hook: "The integration protocol.",
-    description: "A daily operating system for the work. Incoming.",
-    youtubeId: "",
-    status: "incoming",
-    thumb: "/episodes/transmission-ix.png",
+    hook: "Where the work becomes a way of living.",
+    description:
+      "Shadow work brought into the body, routines and relationships. Caring for the body, using technology consciously, prayer, self-worth and the patterns learned through parents.",
+    youtubeId: "_hHD1-JSWL0",
+    status: "live",
+    duration: "PT42M22S",
+    thumb: "/episodes/the-integration-protocol.jpg",
   },
   {
     slug: "transmission-x",
     number: 10,
     numeral: "X",
-    title: "The Remembering",
+    title: "The Remembrance",
     hook: "The season closes.",
-    description: "Alchemy. The energetic operating system. Soul remembrance. Incoming.",
-    youtubeId: "",
-    status: "incoming",
-    thumb: "/episodes/transmission-x.png",
+    description:
+      "The series returns to daily life. Receiving love, noticing the need to prove oneself, distinguishing enjoyment from escape, and learning to live the life already here.",
+    youtubeId: "7VMG5pfd9Rc",
+    status: "live",
+    publishedAt: "2026-12-25T23:00:35Z",
+    duration: "PT33M38S",
+    chapters: [
+      { name: "Doing Shadow Work While Making This Series", startOffset: 308 },
+    ],
+    thumb: "/episodes/the-remembrance.png",
   },
 ];
 

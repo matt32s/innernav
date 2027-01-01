@@ -16,25 +16,28 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="relative z-50 border-b border-frequency/20">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+    <header className="site-header border-b border-frequency/20">
+      <div className="in-shell flex items-center justify-between gap-5 py-3">
         <Link
           href="/"
-          className="in-label text-cloud"
+          className="brand-wordmark in-label text-cloud"
           style={{ fontWeight: 300 }}
         >
+          <span className="brand-mark" aria-hidden="true">
+            IN
+          </span>
           INNER NAVIGATION
         </Link>
 
         {/* desktop */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((l) => {
             const active = isActive(pathname, l.href);
             return (
               <Link
                 key={l.href}
                 href={l.href}
-                className={`in-label pb-1 transition-colors ${
+                className={`in-label flex min-h-11 items-center text-[9px] transition-colors ${
                   active
                     ? "border-b border-lift text-cloud"
                     : "text-haze hover:text-lift"
@@ -51,7 +54,7 @@ export default function Nav() {
         {/* mobile trigger */}
         <button
           type="button"
-          className="in-label text-haze md:hidden"
+          className="in-label min-h-11 text-haze lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -65,9 +68,9 @@ export default function Nav() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-frequency/20 bg-ink md:hidden"
+          className="border-t border-frequency/20 bg-ink lg:hidden"
         >
-          <ul className="mx-auto max-w-6xl px-5 py-4">
+          <ul className="in-shell py-4">
             {NAV_LINKS.map((l) => {
               const active = isActive(pathname, l.href);
               return (

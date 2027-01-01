@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Mateo. Airline pilot. Documenting one transformation in real time.",
+  alternates: { canonical: "/about" },
 };
 
 export default function About() {
@@ -31,21 +32,20 @@ export default function About() {
           show. I decided to examine them on camera instead of after the fact.
         </p>
         <p>
-          The Transmission Series is that examination, recorded from inside
-          the process. I take the observer position. I describe
+          The Transmission Series is that examination, recorded from inside the
+          process across ten episodes. I take the observer position. I describe
           what was learned. I name my own patterns and leave everyone else out
           of the frame.
         </p>
         <p>
           Everything here is stated as it is: currently transforming, not
-          already healed. The method is shadow work, subconscious
-          reprogramming, and disciplined observation. The aviation is not a
-          metaphor I chose. It is the life I was already living, so it became
-          the language.
+          already healed. The method is shadow work, subconscious reprogramming,
+          and disciplined observation. The aviation is not a metaphor I chose.
+          It is the life I was already living, so it became the language.
         </p>
         <p>
-          If the work speaks to you, start with the series. It is the center
-          of everything.
+          If the work speaks to you, start with the series. The conversation
+          continues through the personal podcast and the deeper writing to come.
         </p>
       </SignalScan>
 

@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EpisodeBanner } from "@/components/EpisodeCard";
 import Datalink from "@/components/motion/Datalink";
 import SignalScan from "@/components/motion/SignalScan";
 import TuneIn from "@/components/motion/TuneIn";
-import { bySlug, episodes, CHANNEL_URL } from "@/lib/content/episodes";
+import {
+  bySlug,
+  episodes,
+  publishedEpisodes,
+  CHANNEL_URL,
+} from "@/lib/content/episodes";
 import { SITE, SOCIALS } from "@/lib/content/site";
 
 export function generateStaticParams() {
@@ -22,6 +28,13 @@ export async function generateMetadata({
   return {
     title: `${ep.title} · EP.${String(ep.number).padStart(2, "0")}`,
     description: ep.hook,
+    alternates: { canonical: `/transmission/${ep.slug}` },
+    openGraph: {
+      title: `${ep.title} · EP.${String(ep.number).padStart(2, "0")}`,
+      description: ep.description,
+      url: `/transmission/${ep.slug}`,
+      ...(ep.thumb ? { images: [{ url: ep.thumb }] } : {}),
+    },
     ...(ep.status === "incoming" ? { robots: { index: false } } : {}),
   };
 }
@@ -34,6 +47,12 @@ export default async function EpisodePage({
   const { slug } = await params;
   const ep = bySlug(slug);
   if (!ep) notFound();
+  const episodeIndex = publishedEpisodes.findIndex(
+    (episode) => episode.slug === ep.slug,
+  );
+  const previous = publishedEpisodes[episodeIndex - 1];
+  const next =
+    episodeIndex >= 0 ? publishedEpisodes[episodeIndex + 1] : undefined;
 
   return (
     <article className="mx-auto max-w-4xl px-5 py-24">
@@ -49,6 +68,19 @@ export default async function EpisodePage({
               description: ep.description,
               ...(ep.thumb ? { thumbnailUrl: `${SITE.url}${ep.thumb}` } : {}),
               embedUrl: `https://www.youtube-nocookie.com/embed/${ep.youtubeId}`,
+              url: `https://www.youtube.com/watch?v=${ep.youtubeId}`,
+              ...(ep.publishedAt ? { uploadDate: ep.publishedAt } : {}),
+              ...(ep.duration ? { duration: ep.duration } : {}),
+              ...(ep.chapters
+                ? {
+                    hasPart: ep.chapters.map((chapter) => ({
+                      "@type": "Clip",
+                      name: chapter.name,
+                      startOffset: chapter.startOffset,
+                      url: `https://www.youtube.com/watch?v=${ep.youtubeId}&t=${chapter.startOffset}s`,
+                    })),
+                  }
+                : {}),
             }),
           }}
         />
@@ -74,6 +106,7 @@ export default async function EpisodePage({
               className="h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${ep.youtubeId}`}
               title={ep.title}
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
@@ -117,15 +150,38 @@ export default async function EpisodePage({
         </div>
       </SignalScan>
 
+      {ep.chapters && (
+        <section className="mt-10" aria-labelledby="episode-chapters">
+          <h2 id="episode-chapters" className="in-label text-lift">
+            A WAY INTO THIS TRANSMISSION
+          </h2>
+          {ep.chapters.map((chapter) => (
+            <a
+              key={chapter.startOffset}
+              className="text-link mt-4"
+              href={`https://www.youtube.com/watch?v=${ep.youtubeId}&t=${chapter.startOffset}s`}
+            >
+              {Math.floor(chapter.startOffset / 60)}:
+              {String(chapter.startOffset % 60).padStart(2, "0")} /{" "}
+              {chapter.name} ↗
+            </a>
+          ))}
+        </section>
+      )}
+
       {/* Other surfaces */}
       <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
         <a
-          href={CHANNEL_URL}
+          href={
+            ep.youtubeId
+              ? `https://www.youtube.com/watch?v=${ep.youtubeId}`
+              : CHANNEL_URL
+          }
           target="_blank"
           rel="noopener noreferrer"
           className="in-label text-haze in-hover-signal"
         >
-          YOUTUBE · {SOCIALS.youtube.handle}
+          {ep.youtubeId ? "WATCH ON YOUTUBE ↗" : "YOUTUBE CHANNEL ↗"}
         </a>
         <a
           href={SOCIALS.instagram.url}
@@ -136,6 +192,26 @@ export default async function EpisodePage({
           INSTAGRAM · {SOCIALS.instagram.handle}
         </a>
       </div>
+      <nav className="episode-pagination" aria-label="Continue the series">
+        {previous ? (
+          <Link className="text-link" href={`/transmission/${previous.slug}`}>
+            ← {previous.numeral} / {previous.title}
+          </Link>
+        ) : (
+          <Link className="text-link" href="/transmission">
+            ← THE COMPLETE ARCHIVE
+          </Link>
+        )}
+        {next ? (
+          <Link className="text-link" href={`/transmission/${next.slug}`}>
+            {next.numeral} / {next.title} →
+          </Link>
+        ) : (
+          <Link className="text-link" href="/podcast">
+            THE CONVERSATION CONTINUES →
+          </Link>
+        )}
+      </nav>
     </article>
   );
 }

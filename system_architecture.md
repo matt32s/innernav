@@ -7,6 +7,16 @@
 - Font: geist npm package (NOT next/font/google — blocked fetch + slower). Variable: --font-geist-sans.
 - params are Promise<> in Next 16 dynamic routes — always await.
 
+## 1 January 2027 dimensional release
+- Mateo authorized the new dimensional design and deployment. Original palette and episode slugs remain. IX `_hHD1-JSWL0` and X `7VMG5pfd9Rc` are verified public releases. X is titled The Remembrance and is the homepage feature.
+- The original publication covers for IX and X are served at `/episodes/the-integration-protocol.jpg` and `/episodes/the-remembrance.png`. I–VIII retain their existing assets.
+- `NavigationSphere` uses actual CSS 3D transforms, Motion pointer springs and a pause control. Offscreen or hidden scenes pause. Reduced motion is static. The decorative halo is clipped at its own scene boundary.
+- `/podcast` and `/community` are separate routes. Podcast data lives in `lib/content/publications.ts` and is empty until actual podcast episodes publish. The existing X chapter at 308 seconds is explicitly identified as a Transmission.
+- The existing Substack browser is signed out and no verified publisher URL was found. `COMMUNITY.subscribeUrl` stays null. The public page clearly states signup is not open. No simulated success is possible in the retained legacy form.
+- Next 16.5.3 and React 19.2.9 replace vulnerable older releases. The compatible transitive dependency refresh reported zero known audit findings.
+- Rollback source is `d84c109b61decdbd92cee49af116d10ce1e91f77`. Work was isolated in `codex/dimensional-site-20270101` to keep other production lanes untouched.
+- Local verification passed the 24-page production build, lint, dependency audit, responsive geometry, keyboard menu, motion pause, reduced-motion and no-JavaScript checks. X playback and English captions were observed in a signed-out mobile browser. The Podcast chapter uses a local clickable cover linked to the verified 5:08 YouTube chapter.
+
 ## Motion system (motion@12, import from "motion/react")
 Rule: all motion is transform/opacity only (one sanctioned 0.7s blur pass in TuneIn,
 letter-spacing in TuneIn/boot by spec) and every component guards useReducedMotion():

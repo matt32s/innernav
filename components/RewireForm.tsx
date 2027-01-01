@@ -4,11 +4,10 @@ import { useState } from "react";
 import Datalink from "@/components/motion/Datalink";
 
 /**
- * Email capture. Static-first: without NEXT_PUBLIC_FORM_ENDPOINT the
- * success state is simulated and nothing is stored. With the endpoint set
+ * Retained email capture for future use. With NEXT_PUBLIC_FORM_ENDPOINT set
  * (Formspree / Buttondown / any JSON POST target) it sends
  * { email, listTag } and succeeds on any 2xx.
- * README: set the endpoint before launch or emails are not stored.
+ * Without a configured destination, show the unavailable state.
  */
 export default function RewireForm({
   label = "RESERVE YOUR ACCESS",
@@ -25,14 +24,13 @@ export default function RewireForm({
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
+  const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.includes("@") || state === "sending") return;
 
-    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
     if (!endpoint) {
-      setState("sent");
       return;
     }
     setState("sending");
@@ -46,6 +44,10 @@ export default function RewireForm({
     } catch {
       setState("error");
     }
+  }
+
+  if (!endpoint) {
+    return <p className="in-label text-haze">EMAIL SIGNUP IS NOT OPEN YET.</p>;
   }
 
   if (state === "sent") {

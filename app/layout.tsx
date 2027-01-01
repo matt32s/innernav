@@ -4,9 +4,11 @@ import "./globals.css";
 import FilmGrain from "@/components/FilmGrain";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import BootSequence from "@/components/motion/BootSequence";
 import Altimeter from "@/components/motion/Altimeter";
 import { SITE } from "@/lib/content/site";
+import { latestPublishedEpisode } from "@/lib/content/episodes";
+
+const shareImage = latestPublishedEpisode?.thumb ?? "/og.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -15,19 +17,20 @@ export const metadata: Metadata = {
     template: "%s · Inner Navigation",
   },
   description: SITE.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Inner Navigation",
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 679 }],
+    images: [{ url: shareImage }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Inner Navigation",
     description: SITE.description,
-    images: ["/og.png"],
+    images: [shareImage],
   },
 };
 
@@ -37,11 +40,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={GeistSans.variable}>
       <body className="min-h-screen font-sans">
-        <BootSequence />
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <FilmGrain />
         <Altimeter />
         <Nav />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

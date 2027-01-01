@@ -7,6 +7,7 @@ import { SOCIALS } from "@/lib/content/site";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Find Inner Navigation on Instagram and YouTube.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function Contact() {
@@ -36,6 +37,14 @@ export default function Contact() {
               className="in-label block text-haze in-hover-signal"
             >
               YOUTUBE · {SOCIALS.youtube.handle}
+            </a>
+            <a
+              href={SOCIALS.tiktok.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="in-label block text-haze in-hover-signal"
+            >
+              TIKTOK · {SOCIALS.tiktok.handle}
             </a>
             <a
               href={SOCIALS.instagram.url}
